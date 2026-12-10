@@ -3,7 +3,8 @@ export type Image = string;
 
 export interface PageInfo {
   address: string;
-  backgroundInformation: string;
+  backgroundInformation: string[];
+  highlights: string[];
   email: string;
   role: string;
   heroImage: Image;
@@ -18,17 +19,15 @@ export interface Technology {
   title: string;
 }
 
-export interface Skill {
-  _id: string;
-  image: Image;
-  progress: number;
+export interface SkillGroup {
   title: string;
+  skills: Technology[];
 }
 
 export interface Experience {
   _id: string;
   company: string;
-  companyImage: Image;
+  companyImage?: Image;
   dateStarted: string;
   dateEnded?: string;
   isCurrentlyWorkingHere: boolean;
@@ -44,6 +43,7 @@ export interface Project {
   sourceLink?: string;
   image: Image;
   summary: string;
+  points: string[];
   technologies: Technology[];
 }
 

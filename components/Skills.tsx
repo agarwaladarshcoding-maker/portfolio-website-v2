@@ -1,32 +1,45 @@
 import { motion } from "framer-motion";
 import React from "react";
-import { Skill as SkillType } from "../typings";
-import Skill from "./Skill";
+import { SkillGroup } from "../typings";
 
-type Props = { skills: SkillType[] };
+type Props = { groups: SkillGroup[] };
 
-export default function Skills({ skills }: Props) {
+export default function Skills({ groups }: Props) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="h-screen flex relative flex-col text-center md:text-left xl:flex-row max-w-[2000px] xl:px-10 min-h-screen justify-center xl:space-y-0 mx-auto items-center "
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="flex flex-col justify-center min-h-screen max-w-7xl mx-auto px-6 md:px-10 pt-24 pb-24"
     >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
+      <h3 className="text-center uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
         Skills
       </h3>
-      <h3 className="absolute top-32 md:top-36 uppercase tracking-[3px] text-gray-400 text-sm">
-        Hover over a skill for current proficiency
-      </h3>
 
-      <div className="grid grid-cols-4 gap-4 md:gap-5">
-        {skills?.slice(0, skills.length / 2).map((skill) => (
-          <Skill key={skill._id} skill={skill} />
-        ))}
-
-        {skills?.slice(skills.length / 2, skills.length).map((skill) => (
-          <Skill key={skill._id} skill={skill} directionLeft />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 pt-10">
+        {groups.map((group) => (
+          <div
+            key={group.title}
+            className="rounded-2xl bg-nightCard border border-white/5 p-5"
+          >
+            <h4 className="font-semibold text-lightGreen pb-3">{group.title}</h4>
+            <ul className="flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <li
+                  key={skill._id}
+                  className="flex items-center gap-2 rounded-full bg-night px-3 py-1.5 text-sm"
+                >
+                  {!skill.image.startsWith("data:") && (<img
+                    className="h-5 w-5 rounded-sm bg-gray-100 p-0.5 object-contain"
+                    src={skill.image}
+                    alt=""
+                  />)}
+                  {skill.title}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </motion.div>

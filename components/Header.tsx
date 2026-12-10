@@ -9,7 +9,8 @@ type Props = {
 
 export default function Header({ socials }: Props) {
   return (
-    <header className="sticky top-0 p-5 flex items-start justify-between max-w-7xl mx-auto z-20 xl:items-center">
+    <header className="sticky top-0 z-30 bg-night/90 backdrop-blur">
+      <div className="p-3 md:p-5 flex items-center justify-between max-w-7xl mx-auto">
       <motion.div
         initial={{
           x: -500,
@@ -68,6 +69,7 @@ export default function Header({ socials }: Props) {
             Get in touch
           </a>
         </motion.div>
+      </div>
       </div>
     </header>
   );

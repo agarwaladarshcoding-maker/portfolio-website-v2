@@ -3,8 +3,8 @@ import Head from "next/head";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import styles from "../styles/Home.module.css";
-import { Experience, PageInfo, Skill, Project, Social } from "../typings";
-import { pageInfo, experiences, skills, projects, socials, BASE } from "../content/data";
+import { Experience, PageInfo, SkillGroup, Project, Social } from "../typings";
+import { pageInfo, experiences, skillGroups, projects, socials, BASE } from "../content/data";
 import About from "../components/About";
 import WorkExperience from "../components/WorkExperience";
 import Skills from "../components/Skills";
@@ -16,15 +16,15 @@ import { HomeIcon } from "@heroicons/react/24/solid";
 type Props = {
   pageInfo: PageInfo;
   experiences: Experience[];
-  skills: Skill[];
+  skillGroups: SkillGroup[];
   projects: Project[];
   socials: Social[];
 };
 
-const Home = ({ pageInfo, experiences, projects, skills, socials }: Props) => {
+const Home = ({ pageInfo, experiences, projects, skillGroups, socials }: Props) => {
   return (
     <div
-      className="bg-night text-gray-200 h-screen snap-y snap-mandatory
+      className="bg-night text-gray-200 h-screen snap-y snap-proximity
     overflow-y-scroll overflow-x-hidden z-0 scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80"
     >
       <Head>
@@ -42,18 +42,18 @@ const Home = ({ pageInfo, experiences, projects, skills, socials }: Props) => {
       </section>
 
       {/* About */}
-      <section id="about" className="snap-center">
+      <section id="about" className="snap-start">
         <About pageInfo={pageInfo} />
       </section>
 
       {/* Experiences */}
-      <section id="experience" className="snap-center">
+      <section id="experience" className="snap-start">
         <WorkExperience experiences={experiences} />
       </section>
 
       {/* Skills */}
       <section id="skills" className="snap-start">
-        <Skills skills={skills} />
+        <Skills groups={skillGroups} />
       </section>
 
       {/* Projects */}
@@ -68,7 +68,7 @@ const Home = ({ pageInfo, experiences, projects, skills, socials }: Props) => {
 
       <Link href="#hero">
         <footer className="sticky bottom-5 w-full cursor-pointer">
-          <div className="flex items-center justify-center">
+          <div className="flex items-center justify-end pr-5">
             <div className="h-10 w-10 bg-darkGreen/80 rounded-full flex items-center justify-center">
               <HomeIcon className="h-7 w-17 pb-0.5 hover:grayscale-100 text-white animate-pulse" />
             </div>
@@ -82,5 +82,5 @@ const Home = ({ pageInfo, experiences, projects, skills, socials }: Props) => {
 export default Home;
 
 export const getStaticProps: GetStaticProps<Props> = async () => ({
-  props: { pageInfo, experiences, skills, projects, socials },
+  props: { pageInfo, experiences, skillGroups, projects, socials },
 });

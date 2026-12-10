@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import React from "react";
 import { Experience } from "../typings";
 
@@ -9,16 +8,7 @@ const fmt = (d?: string) =>
 
 export default function ExperienceCard({ experience }: Props) {
   return (
-    <article className=" flex drop-shadow-xl flex-col rounded-3xl items-center space-y-0 flex-shrink-0 w-72  md:w-[600px] xl:w-[700px] snap-center bg-nightCard bg-gradient-to-tr from-nightCard to-darkGreen/30 border border-white/5 p-5 md:p10 hover:opacity-100 opacity-100 cursor-pointer transition-opacity duration-200 ">
-      <motion.img
-        initial={{ opacity: 0, y: -100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2 }}
-        className=" md:invisible xl:visible md:h-0 w-28 h-28 md:w-0 rounded-full xl:w-[150px] xl:h-[150px] mb-2 object-cover object-center"
-        src={experience?.companyImage}
-        alt=""
-      />
+    <article className=" flex drop-shadow-xl flex-col rounded-3xl items-center space-y-0 flex-shrink-0 w-72  md:w-[600px] xl:w-[700px] snap-center bg-nightCard bg-gradient-to-tr from-nightCard to-darkGreen/30 border border-white/5 p-5 md:p-10 hover:opacity-100 opacity-100 cursor-pointer transition-opacity duration-200 ">
       <div className="w-full px-0 md:px-10">
         <div className=" md:flex md:justify-between items-center">
           <div>
@@ -39,15 +29,6 @@ export default function ExperienceCard({ experience }: Props) {
               ))}
             </div>
           </div>
-          <motion.img
-            initial={{ opacity: 0, y: -100 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2 }}
-            className="invisible md:visible xl:invisible xl:h-0 xl:w-0 h-0 w-0 md:h-28 md:w-28  rounded-full mb-0 object-cover object-center"
-            src={experience?.companyImage}
-            alt=""
-          />
         </div>
         <p className="uppercase py-2 md:py-5 text-gray-400 text-sm md:text-lg">
           {fmt(experience?.dateStarted)} -{" "}

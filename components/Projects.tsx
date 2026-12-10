@@ -6,76 +6,64 @@ type Props = { projects: Project[] };
 
 export default function Projects({ projects }: Props) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className=" h-screen relative flex overflow-hidden flex-col text-left md:flex-row max-w-full justify-evenly mx-auto items-center z-0"
-    >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
+    <div className="min-h-screen max-w-7xl mx-auto px-6 md:px-10 pt-24 pb-24">
+      <h3 className="text-center uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
         Projects
       </h3>
 
-      <div className="relative w-full flex overflow-x-scroll overflow-y-hidden snap-x snap-mandatory z-20 scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80">
-        {projects?.map((project, i) => (
-          <div
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 pt-10">
+        {projects.map((project) => (
+          <motion.article
             key={project._id}
-            className="w-screen flex-shrink-0 snap-center flex flex-col space-y-4 items-center justify-center px-6 pt-40 pb-24 md:px-24 md:pt-40 md:pb-24 h-screen"
+            initial={{ y: 40, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col overflow-hidden rounded-2xl bg-nightCard border border-white/5"
           >
-            <motion.img
-              initial={{ y: -100, opacity: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2 }}
-              viewport={{ once: true }}
-              className="h-20 md:h-36 xl:h-44 w-auto rounded-xl object-contain"
-              src={project?.image}
-              alt=""
-            />
-
-            <div className="space-y-3 md:space-y-5 px-0 md:px-10 max-w-6xl">
-              <h4 className="text-lg md:text-2xl lg:text-4xl font-semibold text-center">
-                <span className="underline decoration-lightGreen/50">
-                  Project {i + 1}:
-                </span>{" "}
-                <a
-                  href={project?.linkToBuild}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-lightGreen"
-                >
-                  {project?.title}
-                </a>
-              </h4>
-              <div className="flex items-center space-x-2 justify-center ">
-                {project?.technologies.map((technology) => (
-                  <img
-                    key={technology._id}
-                    className="h-10 w-10 rounded-full object-cover"
-                    src={technology?.image}
-                    alt=""
-                  />
+            <a href={project.linkToBuild} target="_blank" rel="noopener noreferrer">
+              <img
+                className={`w-full aspect-[16/10] bg-white ${
+                  project.image.endsWith(".svg") ? "object-cover" : "object-contain"
+                }`}
+                src={project.image}
+                alt={project.title}
+              />
+            </a>
+            <div className="flex flex-1 flex-col space-y-3 p-5">
+              <h4 className="text-xl font-semibold">{project.title}</h4>
+              <p className="text-sm text-gray-300">{project.summary}</p>
+              <ul className="list-disc pl-5 space-y-1 text-sm text-gray-300">
+                {project.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
+              </ul>
+              <ul className="flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <li
+                    key={technology._id}
+                    className="rounded-full bg-darkGreen/40 px-3 py-1 text-xs"
+                  >
+                    {technology.title}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex gap-4 pt-2 text-sm text-lightGreen">
+                {project.linkToBuild && project.linkToBuild !== project.sourceLink && (
+                  <a href={project.linkToBuild} target="_blank" rel="noopener noreferrer" className="underline">
+                    Live demo ↗
+                  </a>
+                )}
+                {project.sourceLink && (
+                  <a href={project.sourceLink} target="_blank" rel="noopener noreferrer" className="underline">
+                    Source code ↗
+                  </a>
+                )}
               </div>
-
-              <p className="text-sm md:text-md lg:text-lg text-justify ">
-                {project?.summary}
-              </p>
-              {project?.sourceLink && (
-                <a
-                  href={project.sourceLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center underline decoration-lightGreen/50 hover:text-lightGreen"
-                >
-                  Source code ↗
-                </a>
-              )}
             </div>
-          </div>
+          </motion.article>
         ))}
       </div>
-
-      <div className="w-full absolute top-[20%] md:top-[30%] bg-darkGreen/40 left-0 h-[500px] -skew-y-12"></div>
-    </motion.div>
+    </div>
   );
 }

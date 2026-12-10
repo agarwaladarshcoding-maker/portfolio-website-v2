@@ -8,39 +8,43 @@ export default function About({ pageInfo }: Props) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="flex flex-col relative h-screen text-center md:text-left md:flex-row max-w-7xl px-10 justify-evenly mx-auto items-center"
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="flex flex-col min-h-screen max-w-7xl mx-auto px-6 md:px-10 pt-24 pb-24"
     >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
+      <h3 className="text-center uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
         About
       </h3>
 
-      <motion.img
-        initial={{
-          x: -200,
-          opacity: 0,
-        }}
-        transition={{
-          duration: 1.2,
-        }}
-        whileInView={{
-          x: 0,
-          opacity: 1,
-        }}
-        viewport={{ once: true }}
-        className=" -mb-24 md:mb-0 flex-shrink-0 w-52 h-52 rounded-full object-cover md:rounded-lg md:w-64 md:h-95 xl:w-[500px] xl:h-[600px]"
-        src={pageInfo?.profilePic}
-      />
-      <div className="space-y-5 md:space-y-10 px-0 md:px-10">
-        <h4 className="text-xl md:text-4xl font-semibold">
-          Here is a{" "}
-          <span className=" underline decoration-lightGreen/50">little</span>{" "}
-          background
-        </h4>
-        <p className="text-sm md:text-lg lg:text-lg text-justify">
-          {pageInfo?.backgroundInformation}
-        </p>
+      <div className="flex-1 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 pt-8">
+        <img
+          className="flex-shrink-0 w-48 h-48 rounded-full object-cover md:rounded-lg md:w-72 md:h-[400px] xl:w-[400px] xl:h-[500px]"
+          src={pageInfo.profilePic}
+          alt={pageInfo.name}
+        />
+        <div className="space-y-4 max-w-2xl">
+          <h4 className="text-xl md:text-3xl font-semibold text-center md:text-left">
+            Here is a{" "}
+            <span className="underline decoration-lightGreen/50">little</span>{" "}
+            background
+          </h4>
+          {pageInfo.backgroundInformation.map((paragraph) => (
+            <p key={paragraph} className="text-sm md:text-lg">
+              {paragraph}
+            </p>
+          ))}
+          <ul className="flex flex-wrap gap-2 pt-2">
+            {pageInfo.highlights.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-darkGreen px-3 py-1 text-xs md:text-sm text-lightGreen"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </motion.div>
   );
