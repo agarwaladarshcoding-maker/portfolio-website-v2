@@ -138,6 +138,36 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    _id: "zeroscaler",
+    title: "ZeroTrust MCP Security Broker",
+    linkToBuild: "https://github.com/agarwaladarshcoding-maker/zeroscaler",
+    sourceLink: "https://github.com/agarwaladarshcoding-maker/zeroscaler",
+    image: `${BASE}/images/projects/agentwatch.svg`,
+    summary:
+      "An inline proxy that checks every AI agent tool call and returns allow, monitor, step-up or block, with a hash-chained audit log. In live Gemma 4 tests, successful attacks fell from 85/414 to 0/414. Against a worst-case replay agent, 66 of 1,500 final held-out attacks (4.4%) still succeeded. 781 tests. Built by a three-person team for the IIT Bombay x Zscaler challenge.",
+    technologies: [tech("Python")],
+  },
+  {
+    _id: "agent-pool",
+    title: "Agent Pool",
+    linkToBuild: "https://github.com/agarwaladarshcoding-maker",
+    sourceLink: "https://github.com/agarwaladarshcoding-maker",
+    image: `${BASE}/images/projects/agentic-knowledge.svg`,
+    summary:
+      "A VS Code extension where an orchestrator agent delegates tasks to worker coding CLIs, picks a model for each, health-checks them and shows a live map of which agent started which.",
+    technologies: [tech("TypeScript"), tech("React")],
+  },
+  {
+    _id: "lockout-web",
+    title: "Lockout (Web)",
+    linkToBuild: "https://lockout-website-agarwaladarshcoding-8739s-projects.vercel.app/",
+    sourceLink: "https://github.com/agarwaladarshcoding-maker/Lockout-website",
+    image: `${BASE}/images/projects/lockout.svg`,
+    summary:
+      "Real-time 1v1 Codeforces matches in the browser. The earliest accepted submission claims a problem, problems are ones neither player has attempted, and level scores go to a tie-breaker. Go backend with a WebSocket room per match, Next.js, PostgreSQL and Redis.",
+    technologies: [tech("Go"), tech("Next.js"), tech("PostgreSQL"), tech("Redis")],
+  },
+  {
     _id: "haqdaar",
     title: "Haqdaar",
     linkToBuild: "https://github.com/agarwaladarshcoding-maker/haqdaar-v3",
@@ -174,8 +204,8 @@ export const projects: Project[] = [
     sourceLink: "https://github.com/agarwaladarshcoding-maker/AgentWatcher",
     image: `${BASE}/images/projects/agentwatch.svg`,
     summary:
-      "Mirrors a CLI coding agent's terminal byte-for-byte inside a PTY, then layers on state annotations and a permission control plane that answers the agent's own y/n prompts with a logged verdict. A TF-IDF + LinearSVC classifier labels seven activity states at ~99% accuracy.",
-    technologies: [tech("Electron"), tech("TypeScript"), tech("scikit-learn")],
+      "Mirrors a CLI coding agent's terminal byte-for-byte inside a PTY, then layers on state annotations and a permission control plane that answers the agent's own y/n prompts with a logged verdict. Verdicts and events are kept in a SQLite audit log.",
+    technologies: [tech("Electron"), tech("TypeScript")],
   },
   {
     _id: "amber-copilot",
