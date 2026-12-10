@@ -150,8 +150,8 @@ export const projects: Project[] = [
   {
     _id: "agent-pool",
     title: "Agent Pool",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker",
+    linkToBuild: "https://github.com/agarwaladarshcoding-maker/agent-pool",
+    sourceLink: "https://github.com/agarwaladarshcoding-maker/agent-pool",
     image: `${BASE}/images/projects/agentic-knowledge.svg`,
     summary:
       "A VS Code extension where an orchestrator agent delegates tasks to worker coding CLIs, picks a model for each, health-checks them and shows a live map of which agent started which.",
