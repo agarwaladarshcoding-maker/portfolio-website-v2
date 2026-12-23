@@ -50,6 +50,25 @@ body {
     @apply absolute -left-3.5 top-0 w-7 h-7 grid place-items-center rounded-full bg-ink border border-teal text-teal font-mono text-xs;
     content: counter(step);
   }
+  .faq {
+    @apply border-t border-line last:border-b;
+  }
+  .faq summary {
+    @apply flex justify-between gap-4 py-4 cursor-pointer list-none text-lg font-medium hover:text-teal;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    @apply text-teal font-mono transition-transform duration-200;
+    content: "+";
+  }
+  .faq[open] summary::after {
+    @apply rotate-45;
+  }
+  .faq p {
+    @apply text-muted pb-5;
+  }
   .box {
     @apply border border-line rounded-md py-2;
   }
@@ -77,6 +96,20 @@ body {
   opacity: 0.55;
   -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
   mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+}
+
+/* logo: the call rolls up to the gate on load and on hover */
+.logo circle {
+  animation: roll-in 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.3s backwards;
+}
+.logo-link:hover .logo circle {
+  animation: roll-again 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes roll-in {
+  from { transform: translateX(-40px); opacity: 0; }
+}
+@keyframes roll-again {
+  from { transform: translateX(-40px); opacity: 0; }
 }
 
 .pulse-dot {

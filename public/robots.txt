@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://know-about-adarsh.vercel.app/sitemap.xml

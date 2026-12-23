@@ -1,0 +1,28 @@
+# Adarsh Agarwala
+
+> Backend engineer and competitive programmer studying at IIIT Pune, India (class of 2029). Builds AI-agent security gateways and real-time systems in Python and Go. Looking for backend and AI infrastructure internships.
+
+## Projects
+
+- [ZeroScaler](https://know-about-adarsh.vercel.app/projects/zeroscaler): ZeroScaler is a zero-trust MCP gateway that checks every AI-agent tool call. It cut successful prompt-injection attacks on a live agent from 85 to 0 of 414.
+- [Haqdaar](https://know-about-adarsh.vercel.app/projects/haqdaar): Haqdaar is a phone helpline that tells callers which Indian government schemes they qualify for, in five languages, with no app or internet needed.
+- [Lockout](https://know-about-adarsh.vercel.app/projects/lockout): Lockout is a real-time 1v1 Codeforces game built in Go. Two players race on five problems, and the first accepted solution locks the other player out.
+- [Agent Pool](https://know-about-adarsh.vercel.app/projects/agent-pool): Agent Pool is a VS Code extension that runs Claude Code, OpenCode, Antigravity, Cline and Muse Code as one team, with an orchestrator that delegates tasks.
+- [Chronoverse (contribution on a fork)](https://know-about-adarsh.vercel.app/projects/chronoverse): How I added pause and resume to a fork of Chronoverse, an open-source distributed job scheduler in Go, and closed a race with the dispatcher.
+- [Evidence-Aware Medical RAG](https://know-about-adarsh.vercel.app/projects/medical-rag): A medical RAG system that splits its own answer into claims and marks each one supported, weak, unsupported or contradicted by the sources.
+
+## About
+
+- [Home](https://know-about-adarsh.vercel.app): projects, achievements, skills and quick answers
+- [Now](https://know-about-adarsh.vercel.app/now): current focus
+- [Resume (PDF)](https://know-about-adarsh.vercel.app/adarsh-agarwala-resume.pdf)
+- [GitHub](https://github.com/agarwaladarshcoding-maker)
+- [LinkedIn](https://linkedin.com/in/adarsh-agarwala)
+- [Codeforces](https://codeforces.com/profile/AdarshAg)
+
+## Achievements
+
+- 3rd place, Code Auditor grand finale, Techfest IIT Bombay, December 2026
+- Top 8, IIT Bombay × Zscaler hackathon, with ZeroScaler
+- National finalist, Smart India Hackathon
+- 1st place, first-year programming contest, IIIT Pune

@@ -3,10 +3,11 @@ import React from "react";
 import Layout from "../components/Layout";
 import Reveal from "../components/Reveal";
 import { now, person } from "../content/data";
+import { nowLd } from "../content/seo";
 
 export default function Now() {
   return (
-    <Layout title={`Now | ${person.name}`} description={`What ${person.name} is focused on right now.`}>
+    <Layout title={`Now | ${person.name}`} description={`What ${person.name} is working on now: agentic AI, competitive programming, a new research project and hackathons.`} path="/now" image="now" ld={nowLd}>
       <header className="pt-10 pb-12">
         <h1 className="page-title flex items-center gap-5">
           Now <span aria-hidden="true" className="pulse-dot" />

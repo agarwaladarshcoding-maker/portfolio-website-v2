@@ -20,6 +20,7 @@ export interface Bar {
 
 export interface Project {
   slug: string;
+  seo: { title: string; description: string };
   title: string;
   tagline: string;
   stack: string;

@@ -6,10 +6,11 @@ import Reveal from "../components/Reveal";
 import Verdicts from "../components/Verdicts";
 import Wins from "../components/Wins";
 import { about, aboutIntro, person } from "../content/data";
+import { faq, homeDescription, homeLd } from "../content/seo";
 
 export default function Home() {
   return (
-    <Layout title={`${person.name} | ${person.headline}`} description={`${person.headline} ${person.intro}`}>
+    <Layout title={`${person.name} | ${person.headline}`} description={homeDescription} path="/" image="home" ld={homeLd}>
       <Hero />
       <Verdicts />
       <Projects />
@@ -28,6 +29,17 @@ export default function Home() {
               </React.Fragment>
             ))}
           </dl>
+        </Reveal>
+      </section>
+      <section id="answers">
+        <h2 className="h2">Quick answers</h2>
+        <Reveal className="max-w-3xl">
+          {faq.map(([question, answer], i) => (
+            <details key={question} open={i === 0} className="faq">
+              <summary><h3>{question}</h3></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </Reveal>
       </section>
     </Layout>

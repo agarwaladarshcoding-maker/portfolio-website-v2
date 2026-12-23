@@ -7,6 +7,11 @@ const GH = "https://github.com/agarwaladarshcoding-maker";
 export const projects: Project[] = [
   {
     slug: "zeroscaler",
+    seo: {
+      title: "ZeroScaler: a zero-trust gateway for AI agents",
+      description:
+        "ZeroScaler is a zero-trust MCP gateway that checks every AI-agent tool call. It cut successful prompt-injection attacks on a live agent from 85 to 0 of 414.",
+    },
     title: "ZeroScaler",
     tagline: "A zero-trust gate between AI agents and the tools they can use.",
     stack: "Python · MCP · Redis · Docker",
@@ -72,6 +77,11 @@ export const projects: Project[] = [
   },
   {
     slug: "haqdaar",
+    seo: {
+      title: "Haqdaar: a voice helpline for government schemes",
+      description:
+        "Haqdaar is a phone helpline that tells callers which Indian government schemes they qualify for, in five languages, with no app or internet needed.",
+    },
     title: "Haqdaar",
     tagline: "A phone line that tells people which government schemes they have a right to.",
     stack: "Python · FastAPI · WebSockets · Twilio",
@@ -130,6 +140,11 @@ export const projects: Project[] = [
   },
   {
     slug: "lockout",
+    seo: {
+      title: "Lockout: real-time 1v1 Codeforces battles",
+      description:
+        "Lockout is a real-time 1v1 Codeforces game built in Go. Two players race on five problems, and the first accepted solution locks the other player out.",
+    },
     title: "Lockout",
     tagline: "Real-time 1v1 Codeforces battles. Solve it first and your opponent is locked out.",
     stack: "Go · PostgreSQL · Redis · Kubernetes",
@@ -181,6 +196,11 @@ export const projects: Project[] = [
   },
   {
     slug: "agent-pool",
+    seo: {
+      title: "Agent Pool: run five coding agents in VS Code",
+      description:
+        "Agent Pool is a VS Code extension that runs Claude Code, OpenCode, Antigravity, Cline and Muse Code as one team, with an orchestrator that delegates tasks.",
+    },
     title: "Agent Pool",
     tagline: "Run five coding agents as one team, inside VS Code.",
     stack: "TypeScript · React · Node.js",
@@ -229,6 +249,11 @@ export const projects: Project[] = [
   },
   {
     slug: "chronoverse",
+    seo: {
+      title: "Chronoverse: pause and resume for a job scheduler",
+      description:
+        "How I added pause and resume to a fork of Chronoverse, an open-source distributed job scheduler in Go, and closed a race with the dispatcher.",
+    },
     title: "Chronoverse",
     tagline: "Adding pause and resume to an open-source distributed job scheduler.",
     stack: "Go · gRPC · PostgreSQL",
@@ -271,6 +296,11 @@ export const projects: Project[] = [
   },
   {
     slug: "medical-rag",
+    seo: {
+      title: "Evidence-Aware Medical RAG that checks its claims",
+      description:
+        "A medical RAG system that splits its own answer into claims and marks each one supported, weak, unsupported or contradicted by the sources.",
+    },
     title: "Evidence-Aware Medical RAG",
     tagline: "It answers, then checks its own answer one claim at a time.",
     stack: "Python · PyTorch · ChromaDB · BM25",

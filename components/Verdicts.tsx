@@ -24,7 +24,9 @@ export default function Verdicts() {
           <span>{v.work}</span>
           <span className="hidden md:block text-muted">{v.what}</span>
           <span className={`text-right ${i < done ? "text-teal" : "text-gold animate-pulse"}`}>
-            {i < done ? `✓ ${v.result}` : "Running…"}
+            {/* The result is always in the HTML, for screen readers and crawlers. */}
+            <span className={i < done ? "" : "sr-only"}>✓ {v.result}</span>
+            {i >= done && <span aria-hidden="true">Running…</span>}
           </span>
         </Link>
       ))}

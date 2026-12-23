@@ -51,7 +51,8 @@ export default function Hero() {
         className="relative grid md:grid-cols-[1.6fr_1fr] gap-8 md:gap-12 items-center pt-2 md:pt-6 pb-14"
       >
         <div className="order-2 md:order-1">
-          <h1 aria-label={person.name} className="font-display font-bold text-[clamp(44px,8vw,92px)] leading-[1.02] tracking-tight">
+          <h1 className="font-display font-bold text-[clamp(44px,8vw,92px)] leading-[1.02] tracking-tight">
+            <span className="sr-only">{person.name}</span>
             {person.name.split(" ").map((word) => (
               <span key={word} aria-hidden="true" className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                 {word.split("").map((c, i) => (

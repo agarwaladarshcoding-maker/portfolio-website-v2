@@ -8,6 +8,7 @@ import Reveal from "../../components/Reveal";
 import Zoom from "../../components/Zoom";
 import { person } from "../../content/data";
 import { projects } from "../../content/projects";
+import { projectLd } from "../../content/seo";
 
 export default function ProjectPage({ slug }: { slug: string }) {
   const i = projects.findIndex((p) => p.slug === slug);
@@ -16,7 +17,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
   return (
     // key: remount on project change so demos and reveals start fresh
-    <Layout key={slug} title={`${p.title} | ${person.name}`} description={p.tagline}>
+    <Layout key={slug} title={`${p.seo.title} | ${person.name}`} description={p.seo.description} path={`/projects/${p.slug}`} image={p.slug} ld={projectLd(p)}>
       <header className="grid md:grid-cols-[1.2fr_1fr] gap-10 items-center pt-8 pb-12">
         <Reveal x={-32}>
           <Link href="/#work" className="text-sm text-muted hover:text-teal">← All projects</Link>
