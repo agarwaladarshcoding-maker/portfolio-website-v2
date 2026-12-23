@@ -32,6 +32,24 @@ body {
   .vrow {
     @apply grid grid-cols-[1fr_auto] md:grid-cols-[180px_1fr_auto] gap-4 px-4 py-3;
   }
+  .page-title {
+    @apply font-display font-bold text-[clamp(40px,7vw,76px)] leading-[1.02] tracking-tight;
+  }
+  .chip {
+    @apply border border-line rounded-md bg-ink px-3 py-1.5 hover:border-rose hover:text-text active:scale-95 transition-transform disabled:opacity-50;
+  }
+  .steps {
+    @apply border-l border-line ml-2;
+    counter-reset: step;
+  }
+  .steps > li {
+    @apply relative pl-8 pb-5 last:pb-0;
+    counter-increment: step;
+  }
+  .steps > li::before {
+    @apply absolute -left-3.5 top-0 w-7 h-7 grid place-items-center rounded-full bg-ink border border-teal text-teal font-mono text-xs;
+    content: counter(step);
+  }
   .box {
     @apply border border-line rounded-md py-2;
   }
@@ -46,6 +64,31 @@ body {
 /* pointer spotlight; position set from pages/index.tsx */
 .spot {
   background: radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), rgba(104, 178, 160, 0.14), transparent 70%), #1a2027;
+}
+
+/* hero background, bleeding past the text column and fading out at the bottom */
+.gate-field {
+  position: absolute;
+  top: -72px;
+  left: 50%;
+  width: 100vw;
+  height: calc(100% + 72px);
+  transform: translateX(-50%);
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+  mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+}
+
+.pulse-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #68b2a0;
+  animation: ping-ring 2s ease-out infinite;
+}
+@keyframes ping-ring {
+  from { box-shadow: 0 0 0 0 rgba(104, 178, 160, 0.6); }
+  to { box-shadow: 0 0 0 22px rgba(104, 178, 160, 0); }
 }
 
 /* slow light travelling round the portrait frame */

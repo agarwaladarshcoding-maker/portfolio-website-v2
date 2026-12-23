@@ -1,0 +1,22 @@
+import React from "react";
+import { Demo } from "../typings";
+import CallDemo from "./CallDemo";
+import ClaimsDemo from "./ClaimsDemo";
+import GateDemo from "./GateDemo";
+import MatchDemo from "./MatchDemo";
+import PauseDemo from "./PauseDemo";
+import PoolDemo from "./PoolDemo";
+
+const demos: Record<Demo, React.ComponentType> = {
+  gate: GateDemo,
+  call: CallDemo,
+  match: MatchDemo,
+  pool: PoolDemo,
+  pause: PauseDemo,
+  claims: ClaimsDemo,
+};
+
+export default function ProjectDemo({ demo }: { demo: Demo }) {
+  const Component = demos[demo];
+  return <Component />;
+}

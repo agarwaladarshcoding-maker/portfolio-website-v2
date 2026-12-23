@@ -1,24 +1,35 @@
-// Images are paths under /public (e.g. "/images/profile.jpg") or full URLs.
 export interface Link {
   label: string;
   url: string;
 }
 
-export interface Project {
-  id: string;
+export type Demo = "gate" | "call" | "match" | "pool" | "pause" | "claims";
+
+export interface Section {
   title: string;
-  stack: string;
-  note?: string;
-  points: string[];
-  links: Link[];
-  visual: "gate" | "match" | "pool" | "image";
-  image?: { src: string; alt: string };
+  text?: string;
+  list?: string[];
+  steps?: string[];
 }
 
-export interface SmallProject {
+export interface Bar {
+  label: string;
+  before: [number, number];
+  after: [number, number];
+}
+
+export interface Project {
+  slug: string;
   title: string;
-  summary: string;
+  tagline: string;
   stack: string;
-  url: string;
-  image?: { src: string; alt: string };
+  note?: string;
+  featured: boolean;
+  points: string[]; // home page
+  links: Link[];
+  demo: Demo;
+  facts: { value: string; label: string }[]; // number strip on the project page
+  sections: Section[];
+  results?: { title: string; before: string; after: string; note: string; bars: Bar[] };
+  image?: { src: string; alt: string; caption: string };
 }
