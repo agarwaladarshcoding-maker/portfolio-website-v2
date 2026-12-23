@@ -4,6 +4,8 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
+        {/* Google Search Console ownership: keep this or verification is lost. */}
+        <meta name="google-site-verification" content="3Vu-VFqyPc0ybl0Yl3sVwMcFjRdYh-hBj52dP_aLfxs" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
