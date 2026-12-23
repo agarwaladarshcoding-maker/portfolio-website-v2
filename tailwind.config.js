@@ -1,24 +1,25 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx}",
-    "./pages/**/*.{js,ts,jsx,tsx}",
-    "./components/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./pages/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        lightGreen: "#68B2A0",
-        darkGreen: "#2C6975",
-        lightBackground: "#F8F8F8",
-        darkBackground: "#22262D",
-        night: "#15181D",
-        nightCard: "#1E232A",
-        darkBlack: "#000000",
-        grayColor: "#22262D",
-        yellowColor: "FFE033",
+        ink: "#12161B",
+        panel: "#1A2027",
+        line: "#2A333D",
+        text: "#E6EAEE",
+        muted: "#98A6B3",
+        teal: "#68B2A0",
+        gold: "#E8B04B",
+        sky: "#7FB4E0",
+        rose: "#EC7C83",
+      },
+      fontFamily: {
+        sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
+        display: ["Bricolage Grotesque", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
       },
     },
   },
-  plugins: [require("tailwind-scrollbar")],
+  plugins: [],
 };

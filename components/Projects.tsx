@@ -1,81 +1,68 @@
-import { motion } from "framer-motion";
 import React from "react";
+import { projects, smallProjects } from "../content/data";
 import { Project } from "../typings";
+import GateDemo from "./GateDemo";
+import MatchDemo from "./MatchDemo";
+import PoolDemo from "./PoolDemo";
+import Reveal from "./Reveal";
+import Zoom from "./Zoom";
 
-type Props = { projects: Project[] };
-
-export default function Projects({ projects }: Props) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className=" h-screen relative flex overflow-hidden flex-col text-left md:flex-row max-w-full justify-evenly mx-auto items-center z-0"
-    >
-      <h3 className="absolute top-20 md:top-24 uppercase tracking-[20px] text-gray-400 text-xl md:text-2xl">
-        Projects
-      </h3>
-
-      <div className="relative w-full flex overflow-x-scroll overflow-y-hidden snap-x snap-mandatory z-20 scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80">
-        {projects?.map((project, i) => (
-          <div
-            key={project._id}
-            className="w-screen flex-shrink-0 snap-center flex flex-col space-y-4 items-center justify-center px-6 pt-40 pb-24 md:px-24 md:pt-40 md:pb-24 h-screen"
-          >
-            <motion.img
-              initial={{ y: -100, opacity: 0 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2 }}
-              viewport={{ once: true }}
-              className="h-20 md:h-36 xl:h-44 w-auto rounded-xl object-contain"
-              src={project?.image}
-              alt=""
-            />
-
-            <div className="space-y-3 md:space-y-5 px-0 md:px-10 max-w-6xl">
-              <h4 className="text-lg md:text-2xl lg:text-4xl font-semibold text-center">
-                <span className="underline decoration-lightGreen/50">
-                  Project {i + 1}:
-                </span>{" "}
-                <a
-                  href={project?.linkToBuild}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-lightGreen"
-                >
-                  {project?.title}
-                </a>
-              </h4>
-              <div className="flex items-center space-x-2 justify-center ">
-                {project?.technologies.map((technology) => (
-                  <img
-                    key={technology._id}
-                    className="h-10 w-10 rounded-full object-cover"
-                    src={technology?.image}
-                    alt=""
-                  />
-                ))}
-              </div>
-
-              <p className="text-sm md:text-md lg:text-lg text-justify ">
-                {project?.summary}
-              </p>
-              {project?.sourceLink && (
-                <a
-                  href={project.sourceLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center underline decoration-lightGreen/50 hover:text-lightGreen"
-                >
-                  Source code ↗
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+function Visual({ project }: { project: Project }) {
+  if (project.visual === "match") return <MatchDemo />;
+  if (project.visual === "pool") return <PoolDemo />;
+  if (project.visual === "gate")
+    return (
+      <div className="space-y-4">
+        <GateDemo />
+        {project.image && <Zoom {...project.image} />}
       </div>
+    );
+  return project.image ? <Zoom {...project.image} className="aspect-[4/3] bg-white" /> : null;
+}
 
-      <div className="w-full absolute top-[20%] md:top-[30%] bg-darkGreen/40 left-0 h-[500px] -skew-y-12"></div>
-    </motion.div>
+export default function Projects() {
+  return (
+    <>
+      <section id="work">
+        <h2 className="h2">Projects</h2>
+        {projects.map((p, i) => (
+          <article key={p.id} id={p.id} className="grid md:grid-cols-[1fr_1.15fr] gap-8 md:gap-10 items-center py-10 border-t border-line">
+            <Reveal x={i % 2 ? 32 : -32} className={i % 2 ? "md:order-2" : ""}>
+              <h3 className="font-display font-bold text-3xl">{p.title}</h3>
+              <p className="font-mono text-[13px] text-teal mt-2 mb-4">{p.stack}{p.note && ` · ${p.note}`}</p>
+              <ul className="list-disc pl-5 text-muted space-y-1.5">
+                {p.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+              <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {p.links.map((l) => (
+                  <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="link">{l.label} ↗</a>
+                ))}
+              </p>
+            </Reveal>
+            <Reveal delay={0.1} className="min-w-0">
+              <Visual project={p} />
+            </Reveal>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2 className="h2">More work</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {smallProjects.map((p, i) => (
+            <Reveal key={p.title} delay={(i % 3) * 0.05} className={`h-full ${p.image ? "lg:col-span-3 sm:col-span-2" : ""}`}>
+              <div className="card spot h-full">
+                <h3 className="font-medium">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal">{p.title} ↗</a>
+                </h3>
+                <p className="text-muted text-sm mt-1.5 mb-3">{p.summary}</p>
+                <p className="font-mono text-xs text-teal">{p.stack}</p>
+                {p.image && <Zoom {...p.image} className="max-w-xl mt-4" />}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

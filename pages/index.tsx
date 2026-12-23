@@ -1,86 +1,75 @@
-import { GetStaticProps } from "next";
+import { MotionConfig, motion, useScroll } from "framer-motion";
 import Head from "next/head";
-import Header from "../components/Header";
+import React from "react";
+import Contact from "../components/Contact";
 import Hero from "../components/Hero";
-import styles from "../styles/Home.module.css";
-import { Experience, PageInfo, Skill, Project, Social } from "../typings";
-import { pageInfo, experiences, skills, projects, socials, BASE } from "../content/data";
-import About from "../components/About";
-import WorkExperience from "../components/WorkExperience";
-import Skills from "../components/Skills";
 import Projects from "../components/Projects";
-import ContactMe from "../components/ContactMe";
-import Link from "next/link";
-import { HomeIcon } from "@heroicons/react/24/solid";
+import Reveal from "../components/Reveal";
+import Verdicts from "../components/Verdicts";
+import Wins from "../components/Wins";
+import { BASE, about, person, socials } from "../content/data";
 
-type Props = {
-  pageInfo: PageInfo;
-  experiences: Experience[];
-  skills: Skill[];
-  projects: Project[];
-  socials: Social[];
+// Soft light that follows the pointer across any `.spot` surface.
+const spotlight = (e: React.PointerEvent) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>(".spot");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--x", `${e.clientX - r.left}px`);
+  el.style.setProperty("--y", `${e.clientY - r.top}px`);
 };
 
-const Home = ({ pageInfo, experiences, projects, skills, socials }: Props) => {
+export default function Home() {
+  const { scrollYProgress } = useScroll();
   return (
-    <div
-      className="bg-night text-gray-200 h-screen snap-y snap-mandatory
-    overflow-y-scroll overflow-x-hidden z-0 scrollbar-thin scrollbar-track-gray-400/20 scrollbar-thumb-darkGreen/80"
-    >
+    <MotionConfig reducedMotion="user">
       <Head>
+        <title>{`${person.name} | ${person.headline}`}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={`${person.headline} ${person.intro}`} />
+        <meta name="theme-color" content="#12161B" />
         <link rel="icon" type="image/svg+xml" href={`${BASE}/favicon.svg`} />
         <link rel="manifest" href={`${BASE}/site.webmanifest`} />
-        <title>{`${pageInfo.name} | Portfolio`}</title>
       </Head>
 
-      {/* Header */}
-      <Header socials={socials} />
+      <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 btn bg-ink z-30">Skip to projects</a>
+      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed top-0 inset-x-0 h-0.5 bg-teal origin-left z-20" />
 
-      {/* Hero */}
-      <section id="hero" className="snap-start">
-        <Hero pageInfo={pageInfo} />
-      </section>
-
-      {/* About */}
-      <section id="about" className="snap-center">
-        <About pageInfo={pageInfo} />
-      </section>
-
-      {/* Experiences */}
-      <section id="experience" className="snap-center">
-        <WorkExperience experiences={experiences} />
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="snap-start">
-        <Skills skills={skills} />
-      </section>
-
-      {/* Projects */}
-      <section id="projects" className="snap-start">
-        <Projects projects={projects} />
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="snap-start">
-        <ContactMe />
-      </section>
-
-      <Link href="#hero">
-        <footer className="sticky bottom-5 w-full cursor-pointer">
-          <div className="flex items-center justify-center">
-            <div className="h-10 w-10 bg-darkGreen/80 rounded-full flex items-center justify-center">
-              <HomeIcon className="h-7 w-17 pb-0.5 hover:grayscale-100 text-white animate-pulse" />
-            </div>
+      <div onPointerMove={spotlight} className="max-w-6xl mx-auto px-6">
+        <nav className="flex flex-wrap justify-between gap-3 py-5 text-sm text-muted">
+          <div className="flex gap-5">
+            <a className="hover:text-teal" href="#work">Projects</a>
+            <a className="hover:text-teal" href="#achievements">Achievements</a>
+            <a className="hover:text-teal" href="#about">About</a>
+            <a className="hover:text-teal" href="#contact">Contact</a>
           </div>
-        </footer>
-      </Link>
-    </div>
+          <div className="flex gap-5">
+            {socials.map((s) => (
+              <a key={s.label} className="hover:text-teal" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>
+            ))}
+          </div>
+        </nav>
+
+        <main>
+          <Hero />
+          <Verdicts />
+          <Projects />
+          <Wins />
+          <section id="about">
+            <h2 className="h2">About</h2>
+            <Reveal>
+              <dl className="grid md:grid-cols-[160px_1fr] gap-x-6 gap-y-1 md:gap-y-3">
+                {about.map(([term, detail]) => (
+                  <React.Fragment key={term}>
+                    <dt className="text-muted mt-3 md:mt-0">{term}</dt>
+                    <dd>{detail}</dd>
+                  </React.Fragment>
+                ))}
+              </dl>
+            </Reveal>
+          </section>
+        </main>
+        <Contact />
+      </div>
+    </MotionConfig>
   );
-};
-
-export default Home;
-
-export const getStaticProps: GetStaticProps<Props> = async () => ({
-  props: { pageInfo, experiences, skills, projects, socials },
-});
+}

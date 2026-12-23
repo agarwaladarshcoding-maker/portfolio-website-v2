@@ -1,250 +1,133 @@
-import {
-  Experience,
-  PageInfo,
-  Project,
-  Skill,
-  Social,
-  Technology,
-} from "../typings";
+import { Link, Project, SmallProject } from "../typings";
 
-// Photos/logos/tech icons are still placeholders: drop files in public/images and update the paths.
+// All text, links and image paths for the site live here.
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const PLACEHOLDER = `${BASE}/images/placeholder.svg`;
+const GH = "https://github.com/agarwaladarshcoding-maker";
 
-export const resumeUrl = "https://know-about-adarsh.vercel.app/adarsh-agarwala-resume.pdf";
-
-// Tech icons come from the devicon CDN; unknown names fall back to the placeholder.
-const DEVICON: Record<string, string> = {
-  python: "python/python-original",
-  pytorch: "pytorch/pytorch-original",
-  "c++": "cplusplus/cplusplus-original",
-  typescript: "typescript/typescript-original",
-  react: "react/react-original",
-  "node-js": "nodejs/nodejs-original",
-  mongodb: "mongodb/mongodb-original",
-  express: "express/express-original",
-  electron: "electron/electron-original",
-  fastapi: "fastapi/fastapi-original",
-  sqlite: "sqlite/sqlite-original",
-  redis: "redis/redis-original",
-  pandas: "pandas/pandas-original",
-  "scikit-learn": "scikitlearn/scikitlearn-original",
-};
-const icon = (title: string) => {
-  const key = title.toLowerCase().replace(/[^a-z0-9+]+/g, "-");
-  const path = DEVICON[key];
-  return path
-    ? `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}.svg`
-    : badge(title);
-};
-
-// Fallback for technologies with no devicon logo: an initials badge.
-const badge = (title: string) => {
-  const letters = title.replace(/[^A-Za-z0-9+]/g, "").slice(0, 2).toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#2C6975"/><text x="40" y="50" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#F8F8F8" text-anchor="middle">${letters}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
-export const pageInfo: PageInfo = {
+export const person = {
   name: "Adarsh Agarwala",
-  role: "Full Stack AI/ML Engineer",
-  heroImage: `${BASE}/images/hero.jpg`,
-  profilePic: `${BASE}/images/profile.jpg`,
-  backgroundInformation: "I like to code and I figure things out. I'm addicted to coffee for that extra dash of energy.",
-  phoneNumber: "+91 6296399690",
+  headline: "Backend engineer and competitive programmer",
+  intro:
+    "at IIIT Pune. I build AI-agent gateways and real-time systems in Python and Go, and I like the failure side of the work: failover, rate limits and race conditions.",
+  typed: ["I like to code.", "I figure things out.", "And I'm addicted to ☕️"],
+  photo: `${BASE}/images/profile.jpg`,
   email: "agarwalaadarsh.work@gmail.com",
+  phone: "+91 6296399690",
   address: "Pune, India",
+  resume: `${BASE}/adarsh-agarwala-resume.pdf`,
 };
 
-// Hero typewriter lines (the name line is generated from pageInfo.name).
-export const heroWords: string[] = [
-  `Hi, the name's ${pageInfo.name}`,
-  "I figure things out",
-  "I_like_to_code.py",
-  "And I'm addicted to ☕️",
+export const socials: Link[] = [
+  { label: "GitHub", url: GH },
+  { label: "LinkedIn", url: "https://linkedin.com/in/adarsh-agarwala" },
+  { label: "Codeforces", url: "https://codeforces.com/profile/AdarshAg" },
 ];
 
-export const socials: Social[] = [
-  { _id: "github", title: "GitHub", url: "https://github.com/agarwaladarshcoding-maker" },
-  { _id: "linkedin", title: "LinkedIn", url: "https://linkedin.com/in/adarsh-agarwala" },
-];
-
-const tech = (title: string): Technology => ({
-  _id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-  title,
-  image: icon(title),
-});
-
-// progress values are rough self-ratings, adjust freely.
-const skill = (title: string, progress: number): Skill => ({
-  _id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-  title,
-  image: icon(title),
-  progress,
-});
-
-export const skills: Skill[] = [
-  skill("Python", 90),
-  skill("PyTorch", 75),
-  skill("Pandas", 80),
-  skill("C++", 80),
-  skill("TypeScript", 70),
-  skill("React", 75),
-  skill("Node.js", 75),
-  skill("MongoDB", 70),
-];
-
-export const experiences: Experience[] = [
-  {
-    _id: "coding-club",
-    jobTitle: "Member & Writer",
-    company: "Coding & Technical Club, IIIT Pune",
-    companyImage: PLACEHOLDER,
-    dateStarted: "2025-08-01",
-    isCurrentlyWorkingHere: true,
-    technologies: [tech("C++"), tech("Codeforces")],
-    points: [
-      "Compete in programming contests; active on Codeforces as AdarshAg (graphs, DP, data structures in C++).",
-      "Write the daily 'Day X of Infinity' series on C++ internals, HFT and quantitative finance.",
-    ],
-  },
-  {
-    _id: "india-innovates",
-    jobTitle: "Team Lead (Team SHA256)",
-    company: "India Innovates Challenge",
-    companyImage: PLACEHOLDER,
-    dateStarted: "2025-01-01",
-    dateEnded: "2025-01-03",
-    isCurrentlyWorkingHere: false,
-    technologies: [tech("Node.js"), tech("WebSockets")],
-    points: [
-      "Led backend architecture for a real-time collaborative workspace platform in a 48-hour sprint.",
-    ],
-  },
-  {
-    _id: "sih",
-    jobTitle: "Developer & Mentor",
-    company: "Smart India Hackathon",
-    companyImage: PLACEHOLDER,
-    dateStarted: "2025-01-01",
-    dateEnded: "2025-01-31",
-    isCurrentlyWorkingHere: false,
-    technologies: [tech("MongoDB"), tech("Express"), tech("React"), tech("Node.js")],
-    points: [
-      "Built a civic infrastructure reporting platform (MERN) with role-based access and geolocation-based routing under national-level constraints.",
-    ],
-  },
+// The results table under the hero. `href` points at a section on this page.
+export const verdicts = [
+  { work: "ZeroScaler", what: "Zero-trust gateway for AI-agent tool calls", result: "0 / 414 attacks got through", href: "#zeroscaler" },
+  { work: "Haqdaar", what: "Phone helpline for government schemes", result: "5 languages, 51 schemes", href: "#haqdaar" },
+  { work: "Lockout", what: "Real-time 1v1 Codeforces matches", result: "Live on the web", href: "#lockout" },
+  { work: "Code Auditor", what: "Techfest, IIT Bombay × Kodin", result: "3rd place", href: "#achievements" },
+  { work: "Codeforces", what: "AdarshAg, C++", result: "460+ solved", href: "#achievements" },
 ];
 
 export const projects: Project[] = [
   {
-    _id: "haqdaar",
+    id: "zeroscaler",
+    title: "ZeroScaler",
+    stack: "Python · MCP · Redis · Docker",
+    note: "Team of 4",
+    points: [
+      "Sits between AI agents and their tools and decides to allow, monitor, step up or block every call.",
+      "On a live Gemma 4 agent, successful attacks fell from 85/414 to 0/414, at 22–37 ms p50.",
+      "I built the core layers: agent identity, least-privilege policy, information-flow control, injection guardrails and a hash-chained audit log.",
+    ],
+    links: [{ label: "GitHub", url: `${GH}/zeroscaler` }],
+    visual: "gate",
+    image: { src: `${BASE}/images/projects/zeroscaler-architecture.jpg`, alt: "ZeroScaler security broker architecture" },
+  },
+  {
+    id: "haqdaar",
     title: "Haqdaar",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/haqdaar-v3",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/haqdaar-v3",
-    image: `${BASE}/images/projects/haqdaar.svg`,
-    summary:
-      "A phone helpline that tells people which Indian government schemes they are entitled to. Callers speak in their own language or use the keypad, answer a handful of questions and hear the schemes they qualify for. They can also send a photo of a crop or document by SMS, and missed calls get the answer back as an SMS with text and a sound link. Built for people with feature phones: no app, no internet, no reading. Scheme content is read verbatim from a database so the model never invents a benefit.",
-    technologies: [tech("Python"), tech("FastAPI"), tech("Twilio"), tech("Supabase")],
+    stack: "Python · FastAPI · WebSockets · Twilio",
+    points: [
+      "Callers talk in 5 Indian languages or press keys, and hear the schemes they qualify for.",
+      "Model routing with 2 s timeouts, backup failover and a daily spend cap.",
+      "3,600+ test cases.",
+    ],
+    links: [{ label: "GitHub", url: `${GH}/haqdaar-v3` }],
+    visual: "image",
+    image: { src: `${BASE}/images/projects/haqdaar-flow.jpg`, alt: "Haqdaar phone call flow chart" },
   },
   {
-    _id: "lockout",
-    title: "Lockout Bot",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/lockout-bot",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/lockout-bot",
-    image: `${BASE}/images/projects/lockout.svg`,
-    summary:
-      "A Discord bot that runs 1v1 Codeforces Lockout matches for a college knockout tournament. Each match has five problems from the chosen rating up to +400, and the first accepted submission on Codeforces claims a problem and locks the opponent out of it. Players prove they own their handle by submitting a compile error to a set problem, problems are drawn only from ones neither player has ever attempted (Div. 1/Div. 2 twins matched by name), and the bot polls the rate-limited Codeforces API with a grace period for submissions still in the judging queue. Level scores go to a fresh tie-breaker problem. Separate competition and practice rooms, admin commands, SQLite storage and 62 offline tests.",
-    technologies: [tech("Python"), tech("Discord.py"), tech("SQLite")],
+    id: "lockout",
+    title: "Lockout",
+    stack: "Go · PostgreSQL · Redis · Kubernetes",
+    points: [
+      "One goroutine owns each match room, so claims are handled in order.",
+      "Every solve is checked against the Codeforces API on the server.",
+      "A companion Discord bot resumes live matches after restarts.",
+    ],
+    links: [
+      { label: "Live site", url: "https://lockout-website-agarwaladarshcoding-8739s-projects.vercel.app" },
+      { label: "GitHub", url: `${GH}/Lockout-website` },
+      { label: "Discord bot", url: `${GH}/lockout-bot` },
+    ],
+    visual: "match",
   },
   {
-    _id: "medical-rag",
-    title: "Evidence-Aware Medical RAG",
-    linkToBuild: "https://medical-rag-demo.vercel.app/",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Advanced-Medical-Based-RAG-System",
-    image: `${BASE}/images/projects/medical-rag.svg`,
-    summary:
-      "Medical QA that splits its own answer into individual claims and verifies each against the retrieved passages, labelling them SUPPORTED, WEAK, UNSUPPORTED or CONTRADICTED. Hybrid BM25 + dense retrieval, rank fusion, reranking, per-claim source attribution and a refusal guardrail. Local-first, 96 tests.",
-    technologies: [tech("Python"), tech("PyTorch"), tech("ChromaDB"), tech("BM25")],
+    id: "agent-pool",
+    title: "Agent Pool",
+    stack: "TypeScript · React · Node.js",
+    points: [
+      "A VS Code extension that runs five coding-agent CLIs as one team.",
+      "An orchestrator plans and delegates each task to a worker on a model picked to fit it.",
+      "Health checks rest models that hit a quota or go down. 102 unit tests.",
+    ],
+    links: [{ label: "GitHub", url: `${GH}/agent-pool` }],
+    visual: "pool",
   },
+];
+
+export const smallProjects: SmallProject[] = [
+  { title: "Chronoverse", summary: "Added pause and resume to an open-source job scheduler, on my fork.", stack: "Go · gRPC · PostgreSQL", url: `${GH}/chronoverse` },
+  { title: "AgentWatcher", summary: "Permission control and an audit log for CLI coding agents.", stack: "TypeScript · Electron", url: `${GH}/AgentWatcher` },
+  { title: "Evidence-Aware Medical RAG", summary: "Checks each claim in an answer against retrieved sources.", stack: "Python · BM25 · ChromaDB", url: "https://medical-rag-demo.vercel.app/" },
+  { title: "HFT Order Matching Engine", summary: "Limit order book with price-time priority.", stack: "C++17", url: `${GH}/High-Frequency-Order-Book` },
+  { title: "Monte Carlo Barrier Pricer", summary: "Down-and-out barrier options under geometric Brownian motion.", stack: "Python · NumPy", url: `${GH}/Monte-Carlo-Project-Simulator` },
+  { title: "ML From Scratch", summary: "Classical machine learning in NumPy, without scikit-learn.", stack: "Python", url: `${GH}/ml-from-scratch` },
+  { title: "Amber Student Copilot", summary: "Housing assistant that answers only from confirmed API data.", stack: "FastAPI · React · Redis", url: `${GH}/Amber-Student-Chatbot` },
+  { title: "Agentic Knowledge Chatbot", summary: "Local-first assistant over your own files.", stack: "Python · ChromaDB", url: `${GH}/Agentic-Knowledge-Chatbot` },
+  { title: "Mean-Reverting Pairs Trading", summary: "Rolling hedge ratio with a stationarity test.", stack: "Python · statsmodels", url: `${GH}/Project-Section` },
   {
-    _id: "agentwatch",
-    title: "AgentWatcher",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/AgentWatcher",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/AgentWatcher",
-    image: `${BASE}/images/projects/agentwatch.svg`,
-    summary:
-      "Mirrors a CLI coding agent's terminal byte-for-byte inside a PTY, then layers on state annotations and a permission control plane that answers the agent's own y/n prompts with a logged verdict. A TF-IDF + LinearSVC classifier labels seven activity states at ~99% accuracy.",
-    technologies: [tech("Electron"), tech("TypeScript"), tech("scikit-learn")],
-  },
-  {
-    _id: "amber-copilot",
-    title: "Amber Student Copilot",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/Amber-Student-Chatbot",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Amber-Student-Chatbot",
-    image: `${BASE}/images/projects/amber-copilot.svg`,
-    summary:
-      "A student-housing assistant constrained to answer only from five confirmed API endpoints plus a small policy knowledge base, with human-in-the-loop escalation. Grounding is the architecture, not a prompt instruction, so a hallucinated property or price cannot reach the user.",
-    technologies: [tech("Python"), tech("FastAPI"), tech("Redis")],
-  },
-  {
-    _id: "agentic-knowledge",
-    title: "Agentic Knowledge Chatbot",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/Agentic-Knowledge-Chatbot",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Agentic-Knowledge-Chatbot",
-    image: `${BASE}/images/projects/agentic-knowledge.svg`,
-    summary:
-      "A local-first agentic assistant (voice and text) over your own files, Gmail and databases. Hybrid BM25 + vector retrieval, chunking, reranking and anti-hallucination checks. Runs on Ollama and Chroma, so nothing leaves the machine.",
-    technologies: [tech("Python"), tech("ChromaDB")],
-  },
-  {
-    _id: "ml-from-scratch",
-    title: "ML From Scratch",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/ml-from-scratch",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/ml-from-scratch",
-    image: `${BASE}/images/projects/ml-from-scratch.svg`,
-    summary:
-      "Classical machine learning implemented from first principles in NumPy with no scikit-learn, so the derivation has to be right. PCA from the SVD up, linear regression and more.",
-    technologies: [tech("Python")],
-  },
-  {
-    _id: "order-book",
-    title: "HFT Order Matching Engine",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/High-Frequency-Order-Book",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/High-Frequency-Order-Book",
-    image: `${BASE}/images/projects/order-book.svg`,
-    summary:
-      "A limit order book and matching engine in C++17 executing on price-time priority with partial and full fills. std::map price levels keep the book ordered and per-level vectors preserve arrival order.",
-    technologies: [tech("C++")],
-  },
-  {
-    _id: "pairs-trading",
-    title: "Mean-Reverting Pairs Trading",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/Project-Section/tree/main/Quant-Finance-Project/Mean%20Reverting%20Pairs",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Project-Section/tree/main/Quant-Finance-Project/Mean%20Reverting%20Pairs",
-    image: `${BASE}/images/projects/pairs-trading.svg`,
-    summary:
-      "Statistical arbitrage on real market data: rolling OLS for the hedge ratio and an Augmented Dickey-Fuller test deciding whether the spread is stationary enough to trade. The test is allowed to say no.",
-    technologies: [tech("Python"), tech("Pandas"), tech("statsmodels")],
-  },
-  {
-    _id: "monte-carlo",
-    title: "Monte Carlo Barrier Pricer",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/Monte-Carlo-Project-Simulator",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Monte-Carlo-Project-Simulator",
-    image: `${BASE}/images/projects/monte-carlo.svg`,
-    summary:
-      "Prices down-and-out barrier call options under Geometric Brownian Motion. 252 discrete steps per path so the barrier is monitored properly, Mersenne Twister and early exit on breach.",
-    technologies: [tech("Python"), tech("NumPy")],
-  },
-  {
-    _id: "portfolio-optimiser",
     title: "Algorithmic Portfolio Manager",
-    linkToBuild: "https://github.com/agarwaladarshcoding-maker/Algorithmic_Portfolio_Manager",
-    sourceLink: "https://github.com/agarwaladarshcoding-maker/Algorithmic_Portfolio_Manager",
-    image: `${BASE}/images/projects/portfolio-optimiser.svg`,
-    summary:
-      "Modern Portfolio Theory optimiser over 20+ tickers: 5,000 Monte Carlo portfolios, the efficient frontier, max-Sharpe and min-volatility allocations and 95% Value at Risk.",
-    technologies: [tech("Python"), tech("Pandas")],
+    summary: "Efficient frontier over 5,000 simulated portfolios.",
+    stack: "Python · Pandas",
+    url: `${GH}/Algorithmic_Portfolio_Manager`,
+    image: { src: `${BASE}/images/projects/efficient-frontier.jpg`, alt: "Efficient frontier scatter plot" },
   },
+];
+
+export const achievements = [
+  { title: "3rd place, Code Auditor grand finale", detail: "Techfest IIT Bombay × Kodin, December 2026" },
+  { title: "Top 8, IIT Bombay × Zscaler hackathon", detail: "ZeroScaler" },
+  { title: "National finalist, Smart India Hackathon", detail: "Simulation and telemetry for a Coal India mine-subsidence problem" },
+  { title: "1st place, first-year programming contest", detail: "IIIT Pune" },
+  { title: "Team lead, India Innovates Challenge", detail: "Real-time collaboration backend, 48-hour sprint" },
+];
+
+export const certificate = {
+  src: `${BASE}/images/code-auditor-certificate.jpg`,
+  alt: "Certificate awarding Adarsh Agarwala 3rd position in Code Auditor, Techfest IIT Bombay",
+};
+
+export const about: [string, string][] = [
+  ["Studying", "B.Tech in Computer Science and Design Engineering, IIIT Pune, class of 2029. CGPA 9.38/10."],
+  ["Looking for", "Backend and AI infrastructure internships."],
+  ["Also", "Member of the Coding and Technical Club, IIIT Pune. Learning machine learning."],
+  ["Languages", "Python, Go, TypeScript, C++, SQL"],
+  ["Backend", "FastAPI, REST, gRPC, WebSockets, Node.js, MCP, JWT, rate limiting, circuit breakers"],
+  ["Data", "PostgreSQL, Redis, SQLite"],
+  ["Infrastructure", "Docker, Kubernetes, GitHub Actions, Linux, Vercel, Render"],
 ];
