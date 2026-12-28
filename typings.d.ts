@@ -3,7 +3,7 @@ export interface Link {
   url: string;
 }
 
-export type Demo = "gate" | "call" | "match" | "pool" | "pause" | "claims";
+export type Demo = "gate" | "call" | "match" | "pool" | "pause" | "claims" | "ink";
 
 export interface Section {
   title: string;

@@ -6,6 +6,74 @@ const GH = "https://github.com/agarwaladarshcoding-maker";
 // Every number here comes from the project's own README or test run. Update both together.
 export const projects: Project[] = [
   {
+    slug: "slate",
+    seo: {
+      title: "Slate: draw on your Mac screen and ask out loud",
+      description:
+        "Slate is a Mac menu bar app: circle something on your screen, ask out loud, and see the answer drawn beside it. An Android phone works as the pen.",
+    },
+    title: "Slate",
+    tagline: "Draw on your Mac screen, ask out loud, and see the answer drawn beside it.",
+    stack: "Go · Swift · Java · MCP",
+    featured: true,
+    points: [
+      "Circle a line of code or a diagram, ask by voice, and Slate marks up your screen while it answers.",
+      "A Go hub alone decides and saves. The Swift Mac app and the Java phone app stay thin.",
+      "Coding agents draw and read on the same boards through MCP.",
+    ],
+    links: [
+      { label: "Website", url: "https://drawslate.vercel.app" },
+      { label: "Download", url: "https://drawslate.vercel.app/download" },
+    ],
+    demo: "ink",
+    facts: [
+      { value: "22", label: "tools a coding agent gets over MCP" },
+      { value: "3", label: "agents connect from Settings: Claude, agy, OpenCode" },
+      { value: "247", label: "Go tests in the hub" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        text: "To ask an AI about something on your screen, you usually copy it into a chat and describe where to look. The answer comes back as text, away from the thing it is about. With Slate you circle it, ask, and the answer is drawn right there.",
+      },
+      {
+        title: "How one question goes",
+        steps: [
+          "You draw a circle. Slate reads the words inside it.",
+          "You ask out loud. Gemini gets the words, a sharp picture round the circle and a small one of the whole screen.",
+          "If it needs a file, it reads it from the folder you picked.",
+          "It answers aloud and names the words to mark.",
+          "The hub finds those words and draws there, on the Mac and the phone.",
+          "If you ask for a fix, a card asks you first. After your yes the file changes, and Undo takes it back.",
+        ],
+      },
+      {
+        title: "What I built",
+        list: [
+          "A hub in Go that is the only part that decides and saves. The Mac and phone draw at once, then show what the hub says.",
+          "Thin front ends: a Swift menu bar app for the Mac and a Java app for Android.",
+          "A phone link over Wi-Fi, paired by a code and encrypted with AES-GCM.",
+          "One list of tools for the voice and for coding agents, so both can draw, read and move the same things.",
+          "The model names words and the hub works out where they are, because models are poor at positions.",
+        ],
+      },
+      {
+        title: "Where it still falls short",
+        list: [
+          "It runs on Apple silicon Macs with macOS 27, and on Android phones. There is nothing for Windows or iPhone.",
+          "The app is not notarised by Apple, so the first open is refused until you allow it in System Settings.",
+          "The voice needs your own Gemini key. With a free key Google may use what is sent.",
+          "The phone and the Mac have to be on the same Wi-Fi.",
+        ],
+      },
+    ],
+    image: {
+      src: `${BASE}/images/projects/slate.jpg`,
+      alt: "A code editor with Slate drawing over it: db.Save circled in red, with an arrow to a note saying the customer has paid and there is no order",
+      caption: "Your circle in blue, Slate's answer in red",
+    },
+  },
+  {
     slug: "zeroscaler",
     seo: {
       title: "ZeroScaler: a zero-trust gateway for AI agents",

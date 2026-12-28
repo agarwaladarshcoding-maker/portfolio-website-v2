@@ -18,7 +18,7 @@ export const faq: [string, string][] = [
   ],
   [
     "What has Adarsh Agarwala built?",
-    "ZeroScaler, a zero-trust gate for AI-agent tool calls, built with a team of four. Haqdaar, a phone helpline for government schemes in five Indian languages. Lockout, a real-time 1v1 Codeforces game. Agent Pool, a VS Code extension that runs five coding agents as one team. Also an evidence-checking medical RAG system, and pause and resume for the open-source scheduler Chronoverse, on my fork.",
+    "Slate, a Mac app where you draw on your screen, ask out loud and see the answer drawn beside it. ZeroScaler, a zero-trust gate for AI-agent tool calls, built with a team of four. Haqdaar, a phone helpline for government schemes in five Indian languages. Lockout, a real-time 1v1 Codeforces game. Agent Pool, a VS Code extension that runs five coding agents as one team. Also an evidence-checking medical RAG system, and pause and resume for the open-source scheduler Chronoverse, on my fork.",
   ],
   [
     "Is Adarsh Agarwala available for internships?",
