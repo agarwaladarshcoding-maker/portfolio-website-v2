@@ -6,6 +6,71 @@ const GH = "https://github.com/agarwaladarshcoding-maker";
 // Every number here comes from the project's own README or test run. Update both together.
 export const projects: Project[] = [
   {
+    slug: "adaskive",
+    seo: {
+      title: "Adaskive: a fast, open-source voice agent for your Mac",
+      description:
+        "Adaskive is an open-source macOS voice agent in Rust, built to keep up with Skydive. It acts while you speak, checks proof before claiming done, and welcomes contributors.",
+    },
+    title: "Adaskive",
+    tagline: "A fast, open-source voice agent for your Mac — built to be as fast as Skydive.",
+    stack: "Rust · Swift · Gemini Live · macOS",
+    note: "Open source · in development",
+    featured: true,
+    points: [
+      "Hold right Option and talk: it acts while you're still speaking (305 ms median decision, 667 ms end of phrase to step).",
+      "A 35-module Rust core with deterministic safety guards, a goal loop, one-job undo, and the Plum dark UI.",
+      "Open source and in active development. Biggest help wanted: eval sets, architecture, and the thinking process.",
+    ],
+    links: [{ label: "GitHub", url: `${GH}/voice-live-lab` }],
+    demo: "voice",
+    facts: [
+      { value: "305 ms", label: "median decision time (667 ms phrase to step)" },
+      { value: "236", label: "Rust unit tests passing (6 ignored)" },
+      { value: "300 / 300", label: "mock search-pipeline checks" },
+      { value: "18 / 20", label: "real-binary E2E trap & safety checks" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        text: "Most desktop voice assistants wait until you stop talking, run slow turn-by-turn loops, guess when a page looks confusing, and say done without checking. Adaskive aims for Skydive-level speed on macOS while keeping safety rules, proof checks, and undo in plain Rust code instead of trusting the model.",
+      },
+      {
+        title: "How one job runs",
+        steps: [
+          "Key down starts the microphone in 2–21 ms and pauses music or video.",
+          "Speech is cut at 200 ms pauses (with live on-device captions from Swift SpeechTranscriber). Opening and clicking start mid-speech; typing, sending, moving, and deleting wait for the full sentence.",
+          "A deterministic local grammar catches common commands in ~1 ms without spending model tokens.",
+          "If the fast brain (gemini-4-live) misses twice, the goal loop (pad.rs) searches through Serper, Brave, Gemini grounding, or a headless browser fallback, then calls agy or an optional OpenCode CLI.",
+          "Plain Rust code blocks secrets, asks before paying, deleting, or sending, and ticks a goal only with proof from the log, screen, or page.",
+          "Every real change is written to undo.jsonl for one-job rollback, and every step logs locally inside the Plum window.",
+        ],
+      },
+      {
+        title: "Open source: where you can help",
+        list: [
+          "Eval sets — expanding real-world voice, browser, shopping, and multi-hop search tests (tests/search_eval_300.json, tests/brutal.json, tests/eval_e2e_v10_10_4.py).",
+          "Architecture — tightening the Rust core, splitting up the loop cleanly, fixing macOS Accessibility edge cases, and improving packaging.",
+          "Thinking process — sharpening the goal loop (pad.rs), proof checks, query rewriting, tie-breaking between conflicting pages, and honest stopping.",
+        ],
+      },
+      {
+        title: "Where it still falls short",
+        list: [
+          "In active development (V10.10.5), macOS only (macOS 13+; on-device live words need macOS 26). No Windows or Linux build.",
+          "On the 20-case real-binary E2E suite, 2 cases still fail (one open tie-break deduplication check and one honest-denial phrasing check). On the 80-case live online search eval (V10.10.3), 66 of 80 passed.",
+          "Gemini's free tier allows ~65,000 tokens a minute, so back-to-back big jobs can hit rate limits.",
+          "Not notarised by Apple yet, and undo covers one job (terminal commands like mv outside the file tools aren't tracked).",
+        ],
+      },
+    ],
+    image: {
+      src: `${BASE}/images/projects/adaskive.jpg`,
+      alt: "Adaskive Plum window UI showing the night-sky sidebar with job history, a Tata Motors stock verdict thread, and the right-hand Steps panel",
+      caption: "The Plum window UI (rendered from app/ui/app.html on v10-10-5-merged)",
+    },
+  },
+  {
     slug: "slate",
     seo: {
       title: "Slate: draw on your Mac screen and ask out loud",

@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [Adaskive](https://know-about-adarsh.vercel.app/projects/adaskive): Adaskive is an open-source macOS voice agent in Rust (in active development), built to keep up with Skydive. Contributors welcome on eval sets, architecture, and the thinking process.
 - [Slate](https://know-about-adarsh.vercel.app/projects/slate): Slate is a Mac menu bar app: circle something on your screen, ask out loud, and see the answer drawn beside it. An Android phone works as the pen.
 - [ZeroScaler](https://know-about-adarsh.vercel.app/projects/zeroscaler): ZeroScaler is a zero-trust MCP gateway that checks every AI-agent tool call. It cut successful prompt-injection attacks on a live agent from 85 to 0 of 414.
 - [Haqdaar](https://know-about-adarsh.vercel.app/projects/haqdaar): Haqdaar is a phone helpline that tells callers which Indian government schemes they qualify for, in five languages, with no app or internet needed.

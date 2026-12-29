@@ -7,8 +7,10 @@ import InkDemo from "./InkDemo";
 import MatchDemo from "./MatchDemo";
 import PauseDemo from "./PauseDemo";
 import PoolDemo from "./PoolDemo";
+import VoiceDemo from "./VoiceDemo";
 
 const demos: Record<Demo, React.ComponentType> = {
+  voice: VoiceDemo,
   gate: GateDemo,
   call: CallDemo,
   match: MatchDemo,

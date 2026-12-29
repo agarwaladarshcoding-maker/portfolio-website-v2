@@ -24,6 +24,7 @@ export const socials: Link[] = [
 
 // The results table under the hero.
 export const verdicts = [
+  { work: "Adaskive", what: "Open-source macOS voice agent in Rust (in dev)", result: "305 ms median decision", href: "/projects/adaskive" },
   { work: "ZeroScaler", what: "Zero-trust gateway for AI-agent tool calls", result: "0 / 414 attacks got through", href: "/projects/zeroscaler" },
   { work: "Haqdaar", what: "Phone helpline for government schemes", result: "5 languages, 51 schemes", href: "/projects/haqdaar" },
   { work: "Lockout", what: "Real-time 1v1 Codeforces matches", result: "Live on the web", href: "/projects/lockout" },
@@ -53,7 +54,7 @@ export const about: [string, string][] = [
   ["Studying", "B.Tech in Computer Science and Design Engineering, IIIT Pune, class of 2029. CGPA 9.38/10."],
   ["Looking for", "Backend and AI infrastructure internships."],
   ["Community", "Coding and Technical Club, IIIT Pune."],
-  ["Languages", "Python, Go, TypeScript, C++, SQL"],
+  ["Languages", "Rust, Python, Go, TypeScript, C++, SQL"],
   ["Backend", "FastAPI, REST, gRPC, WebSockets, Node.js, MCP, JWT, rate limiting, circuit breakers"],
   ["Data", "PostgreSQL, Redis, SQLite"],
   ["Infrastructure", "Docker, Kubernetes, GitHub Actions, Linux, Vercel, Render"],
