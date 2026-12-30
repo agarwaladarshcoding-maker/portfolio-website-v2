@@ -9,16 +9,16 @@ const PERSON = `${SITE}/#person`;
 const WEBSITE = `${SITE}/#website`;
 
 export const homeDescription =
-  "Adarsh Agarwala is a backend engineer and competitive programmer at IIIT Pune, building AI-agent security gateways and real-time systems in Python and Go.";
+  "Adarsh Agarwala is a backend engineer and competitive programmer at IIIT Pune, building AI-agent security gateways and real-time systems in Java, Go and Python.";
 
 export const faq: [string, string][] = [
   [
     "Who is Adarsh Agarwala?",
-    "I'm Adarsh Agarwala, a backend engineer and competitive programmer studying Computer Science and Design Engineering at IIIT Pune, India, class of 2029. I build AI-agent gateways and real-time systems, mostly in Python and Go.",
+    "I'm Adarsh Agarwala, a backend engineer and competitive programmer studying Computer Science and Design Engineering at IIIT Pune, India, class of 2029. I build AI-agent gateways and real-time systems, mostly in Java, Go and Python.",
   ],
   [
     "What has Adarsh Agarwala built?",
-    "Adaskive, an open-source macOS voice agent in Rust (in active development) built to be as fast as Skydive. Slate, a Mac app where you draw on your screen, ask out loud and see the answer drawn beside it. ZeroScaler, a zero-trust gate for AI-agent tool calls, built with a team of four. Haqdaar, a phone helpline for government schemes in five Indian languages. Lockout, a real-time 1v1 Codeforces game. Agent Pool, a VS Code extension that runs five coding agents as one team. Also an evidence-checking medical RAG system, and pause and resume for the open-source scheduler Chronoverse, on my fork.",
+    "Slate, an open-source Mac app where you draw on your screen, ask out loud and see the answer drawn beside it. Lockout, a real-time 1v1 Codeforces game. ZeroScaler, a zero-trust gate for AI-agent tool calls, whose architecture I designed and built. Adaskive, an open-source macOS voice agent (in active development) built to be as fast as Skydive. Also Haqdaar, a phone helpline for government schemes, an evidence-checking medical RAG system, Agent Pool, and pause and resume for the open-source scheduler Chronoverse, on my fork.",
   ],
   [
     "Is Adarsh Agarwala available for internships?",
@@ -26,7 +26,7 @@ export const faq: [string, string][] = [
   ],
   [
     "What technologies does Adarsh Agarwala use?",
-    "Python, Go, TypeScript, C++ and SQL. For backends: FastAPI, gRPC, WebSockets, MCP, PostgreSQL and Redis. For running them: Docker, Kubernetes and GitHub Actions.",
+    "Java, Go, Python, C++, TypeScript and SQL. PostgreSQL, Redis, Elasticsearch, NGINX, React, Kubernetes and Google Cloud. For APIs: REST, gRPC, WebSockets and MCP.",
   ],
   [
     "What has Adarsh Agarwala won?",
@@ -46,7 +46,7 @@ const personLd = {
   description: homeDescription,
   affiliation: { "@type": "CollegeOrUniversity", name: "Indian Institute of Information Technology, Pune", alternateName: "IIIT Pune" },
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
-  knowsAbout: ["Backend engineering", "AI agent security", "Model Context Protocol", "Real-time systems", "Competitive programming", "Python", "Go"],
+  knowsAbout: ["Backend engineering", "API gateways", "Java", "AI agent security", "Model Context Protocol", "Real-time systems", "Competitive programming", "Python", "Go"],
   award: ["3rd place, Code Auditor grand finale, Techfest IIT Bombay, 2026", "National finalist, Smart India Hackathon"],
   sameAs: socials.map((s) => s.url),
 };
@@ -79,7 +79,7 @@ const crumbs = (name: string, url: string) => ({
 export const nowLd = [
   personLd,
   websiteLd,
-  { "@type": "WebPage", url: `${SITE}/now`, name: "Now", dateModified: "2026-12-23", isPartOf: { "@id": WEBSITE }, about: { "@id": PERSON } },
+  { "@type": "WebPage", url: `${SITE}/now`, name: "Now", dateModified: "2026-12-30", isPartOf: { "@id": WEBSITE }, about: { "@id": PERSON } },
   crumbs("Now", `${SITE}/now`),
 ];
 

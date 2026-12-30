@@ -6,71 +6,6 @@ const GH = "https://github.com/agarwaladarshcoding-maker";
 // Every number here comes from the project's own README or test run. Update both together.
 export const projects: Project[] = [
   {
-    slug: "adaskive",
-    seo: {
-      title: "Adaskive: a fast, open-source voice agent for your Mac",
-      description:
-        "Adaskive is an open-source macOS voice agent in Rust, built to keep up with Skydive. It acts while you speak, checks proof before claiming done, and welcomes contributors.",
-    },
-    title: "Adaskive",
-    tagline: "A fast, open-source voice agent for your Mac — built to be as fast as Skydive.",
-    stack: "Rust · Swift · Gemini Live · macOS",
-    note: "Open source · in development",
-    featured: true,
-    points: [
-      "Hold right Option and talk: it acts while you're still speaking (305 ms median decision, 667 ms end of phrase to step).",
-      "A 35-module Rust core with deterministic safety guards, a goal loop, one-job undo, and the Plum dark UI.",
-      "Open source and in active development. Biggest help wanted: eval sets, architecture, and the thinking process.",
-    ],
-    links: [{ label: "GitHub", url: `${GH}/voice-live-lab` }],
-    demo: "voice",
-    facts: [
-      { value: "305 ms", label: "median decision time (667 ms phrase to step)" },
-      { value: "236", label: "Rust unit tests passing (6 ignored)" },
-      { value: "300 / 300", label: "mock search-pipeline checks" },
-      { value: "18 / 20", label: "real-binary E2E trap & safety checks" },
-    ],
-    sections: [
-      {
-        title: "The problem",
-        text: "Most desktop voice assistants wait until you stop talking, run slow turn-by-turn loops, guess when a page looks confusing, and say done without checking. Adaskive aims for Skydive-level speed on macOS while keeping safety rules, proof checks, and undo in plain Rust code instead of trusting the model.",
-      },
-      {
-        title: "How one job runs",
-        steps: [
-          "Key down starts the microphone in 2–21 ms and pauses music or video.",
-          "Speech is cut at 200 ms pauses (with live on-device captions from Swift SpeechTranscriber). Opening and clicking start mid-speech; typing, sending, moving, and deleting wait for the full sentence.",
-          "A deterministic local grammar catches common commands in ~1 ms without spending model tokens.",
-          "If the fast brain (gemini-4-live) misses twice, the goal loop (pad.rs) searches through Serper, Brave, Gemini grounding, or a headless browser fallback, then calls agy or an optional OpenCode CLI.",
-          "Plain Rust code blocks secrets, asks before paying, deleting, or sending, and ticks a goal only with proof from the log, screen, or page.",
-          "Every real change is written to undo.jsonl for one-job rollback, and every step logs locally inside the Plum window.",
-        ],
-      },
-      {
-        title: "Open source: where you can help",
-        list: [
-          "Eval sets — expanding real-world voice, browser, shopping, and multi-hop search tests (tests/search_eval_300.json, tests/brutal.json, tests/eval_e2e_v10_10_4.py).",
-          "Architecture — tightening the Rust core, splitting up the loop cleanly, fixing macOS Accessibility edge cases, and improving packaging.",
-          "Thinking process — sharpening the goal loop (pad.rs), proof checks, query rewriting, tie-breaking between conflicting pages, and honest stopping.",
-        ],
-      },
-      {
-        title: "Where it still falls short",
-        list: [
-          "In active development (V10.10.5), macOS only (macOS 13+; on-device live words need macOS 26). No Windows or Linux build.",
-          "On the 20-case real-binary E2E suite, 2 cases still fail (one open tie-break deduplication check and one honest-denial phrasing check). On the 80-case live online search eval (V10.10.3), 66 of 80 passed.",
-          "Gemini's free tier allows ~65,000 tokens a minute, so back-to-back big jobs can hit rate limits.",
-          "Not notarised by Apple yet, and undo covers one job (terminal commands like mv outside the file tools aren't tracked).",
-        ],
-      },
-    ],
-    image: {
-      src: `${BASE}/images/projects/adaskive.jpg`,
-      alt: "Adaskive Plum window UI showing the night-sky sidebar with job history, a Tata Motors stock verdict thread, and the right-hand Steps panel",
-      caption: "The Plum window UI (rendered from app/ui/app.html on v10-10-5-merged)",
-    },
-  },
-  {
     slug: "slate",
     seo: {
       title: "Slate: draw on your Mac screen and ask out loud",
@@ -79,7 +14,8 @@ export const projects: Project[] = [
     },
     title: "Slate",
     tagline: "Draw on your Mac screen, ask out loud, and see the answer drawn beside it.",
-    stack: "Go · Swift · Java · MCP",
+    stack: "Java · Go · Swift · MCP",
+    note: "Open source",
     featured: true,
     points: [
       "Circle a line of code or a diagram, ask by voice, and Slate marks up your screen while it answers.",
@@ -89,12 +25,13 @@ export const projects: Project[] = [
     links: [
       { label: "Website", url: "https://drawslate.vercel.app" },
       { label: "Download", url: "https://drawslate.vercel.app/download" },
+      { label: "GitHub", url: `${GH}/slate` },
     ],
     demo: "ink",
     facts: [
       { value: "22", label: "tools a coding agent gets over MCP" },
       { value: "3", label: "agents connect from Settings: Claude, agy, OpenCode" },
-      { value: "247", label: "Go tests in the hub" },
+      { value: "260+", label: "Go tests in the hub" },
     ],
     sections: [
       {
@@ -139,6 +76,62 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "lockout",
+    seo: {
+      title: "Lockout: real-time 1v1 Codeforces battles",
+      description:
+        "Lockout is a real-time 1v1 Codeforces game built in Go. Two players race on five problems, and the first accepted solution locks the other player out.",
+    },
+    title: "Lockout",
+    tagline: "Real-time 1v1 Codeforces battles. Solve it first and your opponent is locked out.",
+    stack: "React · Go · PostgreSQL · Redis · Kubernetes",
+    featured: true,
+    points: [
+      "One goroutine owns each match room, so claims are handled in order.",
+      "Every solve is checked against the Codeforces API on the server.",
+      "A companion Discord bot resumes live matches after restarts.",
+    ],
+    links: [
+      { label: "Live site", url: "https://lockout-website-agarwaladarshcoding-8739s-projects.vercel.app" },
+      { label: "GitHub", url: `${GH}/Lockout-website` },
+      { label: "Discord bot", url: `${GH}/lockout-bot` },
+    ],
+    demo: "match",
+    facts: [
+      { value: "5", label: "problems a match, 100 to 500 points" },
+      { value: "1", label: "goroutine owns each room" },
+      { value: "0", label: "problems either player has tried before" },
+      { value: "59", label: "offline tests on the Discord bot" },
+    ],
+    sections: [
+      {
+        title: "The game",
+        text: "Two players get the same five Codeforces problems, each harder than the last. The first accepted solution claims the problem and locks the other player out of its points. Most points when the timer ends wins.",
+      },
+      {
+        title: "Two players, one problem, same second",
+        text: "This is the hard part. Each match room is owned by one goroutine, and players, claims and timers reach it over channels, so there is no lock around the match state. When someone claims a problem, the server asks Codeforces about both players and gives it to the earliest accepted submission, whoever clicked first.",
+      },
+      {
+        title: "Keeping it fair and alive",
+        list: [
+          "Problems either player has ever submitted to are left out, including Div. 1 and Div. 2 twins.",
+          "You prove a Codeforces handle is yours by making a test submission.",
+          "A client that can't keep up is dropped, so it never slows the room.",
+          "On Kubernetes it runs with readiness and liveness probes, graceful shutdown and a non-root container, tested on kind.",
+        ],
+      },
+      {
+        title: "The Discord bot",
+        text: "The same game runs in Discord. Match state is saved in SQLite, so a bot that restarts mid-match picks up where it left off. A grace period waits for submissions still in the Codeforces queue.",
+      },
+      {
+        title: "Current limits",
+        text: "Match rooms live in memory, so the backend runs as a single replica. The live site is on a free tier and can take a minute to wake up.",
+      },
+    ],
+  },
+  {
     slug: "zeroscaler",
     seo: {
       title: "ZeroScaler: a zero-trust gateway for AI agents",
@@ -147,8 +140,7 @@ export const projects: Project[] = [
     },
     title: "ZeroScaler",
     tagline: "A zero-trust gate between AI agents and the tools they can use.",
-    stack: "Python · MCP · Redis · Docker",
-    note: "Team of 4",
+    stack: "Docker · MCP · Redis · Python",
     featured: true,
     points: [
       "Sits between AI agents and their tools and decides to allow, monitor, step up or block every call.",
@@ -182,8 +174,9 @@ export const projects: Project[] = [
       {
         title: "What I built",
         list: [
+          "The entire architecture.",
           "The core layers: agent identity, least-privilege YAML policy, information-flow control, injection guardrails and the hash-chained audit log.",
-          "The parts that let it scale: Redis-backed state, JWT/JWKS auth, token-bucket rate limiting and a circuit breaker per upstream.",
+          "The parts that let it scale: Redis-backed state, JWT/JWKS auth, and token-bucket rate limiting.",
         ],
       },
       {
@@ -209,6 +202,71 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "adaskive",
+    seo: {
+      title: "Adaskive: a fast, open-source voice agent for your Mac",
+      description:
+        "Adaskive is an open-source macOS voice agent, built to keep up with Skydive. It acts while you speak, checks proof before claiming done, and welcomes contributors.",
+    },
+    title: "Adaskive",
+    tagline: "A fast, open-source voice agent for your Mac — built to be as fast as Skydive.",
+    stack: "Swift · Gemini Live · macOS",
+    note: "Open source · in development",
+    featured: true,
+    points: [
+      "Hold right Option and talk: it acts while you're still speaking (305 ms median decision, 667 ms end of phrase to step).",
+      "A 35-module core with deterministic safety guards, a goal loop, one-job undo, and the Plum dark UI.",
+      "Open source and in active development. Biggest help wanted: eval sets, architecture, and the thinking process.",
+    ],
+    links: [{ label: "GitHub", url: `${GH}/voice-live-lab` }],
+    demo: "voice",
+    facts: [
+      { value: "305 ms", label: "median decision time (667 ms phrase to step)" },
+      { value: "236", label: "unit tests passing (6 ignored)" },
+      { value: "300 / 300", label: "mock search-pipeline checks" },
+      { value: "18 / 20", label: "real-binary E2E trap & safety checks" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        text: "Most desktop voice assistants wait until you stop talking, run slow turn-by-turn loops, guess when a page looks confusing, and say done without checking. Adaskive aims for Skydive-level speed on macOS while keeping safety rules, proof checks, and undo in plain code instead of trusting the model.",
+      },
+      {
+        title: "How one job runs",
+        steps: [
+          "Key down starts the microphone in 2–21 ms and pauses music or video.",
+          "Speech is cut at 200 ms pauses (with live on-device captions from Swift SpeechTranscriber). Opening and clicking start mid-speech; typing, sending, moving, and deleting wait for the full sentence.",
+          "A deterministic local grammar catches common commands in ~1 ms without spending model tokens.",
+          "If the fast brain (gemini-4-live) misses twice, the goal loop (pad.rs) searches through Serper, Brave, Gemini grounding, or a headless browser fallback, then calls agy or an optional OpenCode CLI.",
+          "Plain code blocks secrets, asks before paying, deleting, or sending, and ticks a goal only with proof from the log, screen, or page.",
+          "Every real change is written to undo.jsonl for one-job rollback, and every step logs locally inside the Plum window.",
+        ],
+      },
+      {
+        title: "Open source: where you can help",
+        list: [
+          "Eval sets — expanding real-world voice, browser, shopping, and multi-hop search tests (tests/search_eval_300.json, tests/brutal.json, tests/eval_e2e_v10_10_4.py).",
+          "Architecture — tightening the core, splitting up the loop cleanly, fixing macOS Accessibility edge cases, and improving packaging.",
+          "Thinking process — sharpening the goal loop (pad.rs), proof checks, query rewriting, tie-breaking between conflicting pages, and honest stopping.",
+        ],
+      },
+      {
+        title: "Where it still falls short",
+        list: [
+          "In active development (V10.10.5), macOS only (macOS 13+; on-device live words need macOS 26). No Windows or Linux build.",
+          "On the 20-case real-binary E2E suite, 2 cases still fail (one open tie-break deduplication check and one honest-denial phrasing check). On the 80-case live online search eval (V10.10.3), 66 of 80 passed.",
+          "Gemini's free tier allows ~65,000 tokens a minute, so back-to-back big jobs can hit rate limits.",
+          "Not notarised by Apple yet, and undo covers one job (terminal commands like mv outside the file tools aren't tracked).",
+        ],
+      },
+    ],
+    image: {
+      src: `${BASE}/images/projects/adaskive.jpg`,
+      alt: "Adaskive Plum window UI showing the night-sky sidebar with job history, a Tata Motors stock verdict thread, and the right-hand Steps panel",
+      caption: "The Plum window UI (rendered from app/ui/app.html on v10-10-5-merged)",
+    },
+  },
+  {
     slug: "haqdaar",
     seo: {
       title: "Haqdaar: a voice helpline for government schemes",
@@ -218,7 +276,7 @@ export const projects: Project[] = [
     title: "Haqdaar",
     tagline: "A phone line that tells people which government schemes they have a right to.",
     stack: "Python · FastAPI · WebSockets · Twilio",
-    featured: true,
+    featured: false,
     points: [
       "Callers talk in 5 Indian languages or press keys, and hear the schemes they qualify for.",
       "Model routing with 2 s timeouts, backup failover and a daily spend cap.",
@@ -272,60 +330,56 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "lockout",
+    slug: "medical-rag",
     seo: {
-      title: "Lockout: real-time 1v1 Codeforces battles",
+      title: "Evidence-Aware Medical RAG that checks its claims",
       description:
-        "Lockout is a real-time 1v1 Codeforces game built in Go. Two players race on five problems, and the first accepted solution locks the other player out.",
+        "A medical RAG system that splits its own answer into claims and marks each one supported, weak, unsupported or contradicted by the sources.",
     },
-    title: "Lockout",
-    tagline: "Real-time 1v1 Codeforces battles. Solve it first and your opponent is locked out.",
-    stack: "Go · PostgreSQL · Redis · Kubernetes",
-    featured: true,
-    points: [
-      "One goroutine owns each match room, so claims are handled in order.",
-      "Every solve is checked against the Codeforces API on the server.",
-      "A companion Discord bot resumes live matches after restarts.",
-    ],
+    title: "Evidence-Aware Medical RAG",
+    tagline: "It answers, then checks its own answer one claim at a time.",
+    stack: "Python · PyTorch · ChromaDB · BM25",
+    featured: false,
+    points: ["Splits its answer into claims and marks each one supported, weak, unsupported or contradicted."],
     links: [
-      { label: "Live site", url: "https://lockout-website-agarwaladarshcoding-8739s-projects.vercel.app" },
-      { label: "GitHub", url: `${GH}/Lockout-website` },
-      { label: "Discord bot", url: `${GH}/lockout-bot` },
+      { label: "Try the demo", url: "https://medical-rag-demo.vercel.app/" },
+      { label: "GitHub", url: `${GH}/Advanced-Medical-Based-RAG-System` },
     ],
-    demo: "match",
+    demo: "claims",
     facts: [
-      { value: "5", label: "problems a match, 100 to 500 points" },
-      { value: "1", label: "goroutine owns each room" },
-      { value: "0", label: "problems either player has tried before" },
-      { value: "59", label: "offline tests on the Discord bot" },
+      { value: "4", label: "possible verdicts for every claim" },
+      { value: "2", label: "kinds of search, fused by rank" },
+      { value: "96", label: "tests" },
     ],
     sections: [
       {
-        title: "The game",
-        text: "Two players get the same five Codeforces problems, each harder than the last. The first accepted solution claims the problem and locks the other player out of its points. Most points when the timer ends wins.",
+        title: "The problem",
+        text: "Most retrieval systems find some text, ask a model to write an answer, and stop. Nobody checks that the answer follows from the text. A made-up sentence looks exactly like a true one.",
       },
       {
-        title: "Two players, one problem, same second",
-        text: "This is the hard part. Each match room is owned by one goroutine, and players, claims and timers reach it over channels, so there is no lock around the match state. When someone claims a problem, the server asks Codeforces about both players and gives it to the earliest accepted submission, whoever clicked first.",
-      },
-      {
-        title: "Keeping it fair and alive",
-        list: [
-          "Problems either player has ever submitted to are left out, including Div. 1 and Div. 2 twins.",
-          "You prove a Codeforces handle is yours by making a test submission.",
-          "A client that can't keep up is dropped, so it never slows the room.",
-          "On Kubernetes it runs with readiness and liveness probes, graceful shutdown and a non-root container, tested on kind.",
+        title: "How it answers",
+        steps: [
+          "A safety check stops emergencies and points to a helpline.",
+          "It searches by meaning and by exact words, because similar-looking drug names can be completely different drugs.",
+          "The two result lists are fused by rank, then re-ranked to the best five.",
+          "A model writes an answer from those five passages only.",
+          "The answer is split into claims, and each one is tested against the sources.",
         ],
       },
       {
-        title: "The Discord bot",
-        text: "The same game runs in Discord. Match state is saved in SQLite, so a bot that restarts mid-match picks up where it left off. A grace period waits for submissions still in the Codeforces queue.",
+        title: "What you get",
+        text: "An answer, a verdict for every claim, and one score for how much of it is grounded. The local version runs entirely on your machine.",
       },
       {
         title: "Current limits",
-        text: "Match rooms live in memory, so the backend runs as a single replica. The live site is on a free tier and can take a minute to wake up.",
+        text: "This is an educational project over a small set of documents. It is not medical advice.",
       },
     ],
+    image: {
+      src: `${BASE}/images/projects/medical-rag.jpg`,
+      alt: "The Medical RAG demo page with a question box",
+      caption: "The hosted demo",
+    },
   },
   {
     slug: "agent-pool",
@@ -337,7 +391,7 @@ export const projects: Project[] = [
     title: "Agent Pool",
     tagline: "Run five coding agents as one team, inside VS Code.",
     stack: "TypeScript · React · Node.js",
-    featured: true,
+    featured: false,
     points: [
       "A VS Code extension that runs five coding-agent CLIs as one team.",
       "An orchestrator plans and delegates each task to a worker on a model picked to fit it.",
@@ -426,57 +480,5 @@ export const projects: Project[] = [
         text: "With PostgreSQL integration tests, and one run on the development stack with a heartbeat job due every minute. I haven't tested container workflows or the dashboard.",
       },
     ],
-  },
-  {
-    slug: "medical-rag",
-    seo: {
-      title: "Evidence-Aware Medical RAG that checks its claims",
-      description:
-        "A medical RAG system that splits its own answer into claims and marks each one supported, weak, unsupported or contradicted by the sources.",
-    },
-    title: "Evidence-Aware Medical RAG",
-    tagline: "It answers, then checks its own answer one claim at a time.",
-    stack: "Python · PyTorch · ChromaDB · BM25",
-    featured: false,
-    points: ["Splits its answer into claims and marks each one supported, weak, unsupported or contradicted."],
-    links: [
-      { label: "Try the demo", url: "https://medical-rag-demo.vercel.app/" },
-      { label: "GitHub", url: `${GH}/Advanced-Medical-Based-RAG-System` },
-    ],
-    demo: "claims",
-    facts: [
-      { value: "4", label: "possible verdicts for every claim" },
-      { value: "2", label: "kinds of search, fused by rank" },
-      { value: "96", label: "tests" },
-    ],
-    sections: [
-      {
-        title: "The problem",
-        text: "Most retrieval systems find some text, ask a model to write an answer, and stop. Nobody checks that the answer follows from the text. A made-up sentence looks exactly like a true one.",
-      },
-      {
-        title: "How it answers",
-        steps: [
-          "A safety check stops emergencies and points to a helpline.",
-          "It searches by meaning and by exact words, because similar-looking drug names can be completely different drugs.",
-          "The two result lists are fused by rank, then re-ranked to the best five.",
-          "A model writes an answer from those five passages only.",
-          "The answer is split into claims, and each one is tested against the sources.",
-        ],
-      },
-      {
-        title: "What you get",
-        text: "An answer, a verdict for every claim, and one score for how much of it is grounded. The local version runs entirely on your machine.",
-      },
-      {
-        title: "Current limits",
-        text: "This is an educational project over a small set of documents. It is not medical advice.",
-      },
-    ],
-    image: {
-      src: `${BASE}/images/projects/medical-rag.jpg`,
-      alt: "The Medical RAG demo page with a question box",
-      caption: "The hosted demo",
-    },
   },
 ];

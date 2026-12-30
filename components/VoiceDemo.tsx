@@ -33,7 +33,7 @@ const stages: Stage[] = [
     pill: "Delete “Weekly Digest”?",
     dot: "bg-gold",
     badge: "asks first",
-    sub: "Plain Rust guard stops destructive steps until you say yes.",
+    sub: "Plain-code guard stops destructive steps until you say yes.",
     log: "Keep it  ·  Delete   (never guesses)",
     tone: "text-gold border-gold",
   },

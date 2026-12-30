@@ -7,7 +7,7 @@ export const person = {
   name: "Adarsh Agarwala",
   headline: "Backend engineer and competitive programmer",
   intro:
-    "at IIIT Pune. I build AI-agent gateways and real-time systems in Python and Go, and I like the failure side of the work: failover, rate limits and race conditions.",
+    "at IIIT Pune. I build AI-agent gateways and real-time systems in Java, Go and Python, and I like the failure side of the work: failover, rate limits and race conditions.",
   typed: ["I like to code.", "I figure things out.", "And I'm addicted to ☕️"],
   photo: `${BASE}/images/profile.jpg`,
   email: "agarwalaadarsh.work@gmail.com",
@@ -24,12 +24,12 @@ export const socials: Link[] = [
 
 // The results table under the hero.
 export const verdicts = [
-  { work: "Adaskive", what: "Open-source macOS voice agent in Rust (in dev)", result: "305 ms median decision", href: "/projects/adaskive" },
-  { work: "ZeroScaler", what: "Zero-trust gateway for AI-agent tool calls", result: "0 / 414 attacks got through", href: "/projects/zeroscaler" },
-  { work: "Haqdaar", what: "Phone helpline for government schemes", result: "5 languages, 51 schemes", href: "/projects/haqdaar" },
+  { work: "Slate", what: "Open-source draw-and-ask screen assistant", result: "Mac app and Android pen", href: "/projects/slate" },
   { work: "Lockout", what: "Real-time 1v1 Codeforces matches", result: "Live on the web", href: "/projects/lockout" },
+  { work: "ZeroScaler", what: "Zero-trust gateway for AI-agent tool calls", result: "0 / 414 attacks got through", href: "/projects/zeroscaler" },
+  { work: "Adaskive", what: "Open-source macOS voice agent (in dev)", result: "305 ms median decision", href: "/projects/adaskive" },
   { work: "Code Auditor", what: "Techfest, IIT Bombay × Kodin", result: "3rd place", href: "/#achievements" },
-  { work: "Codeforces", what: "AdarshAg, C++", result: "470 solved", href: "/#achievements" },
+  { work: "Codeforces", what: "AdarshAg, C++", result: "460+ solved", href: "/#achievements" },
 ];
 
 export const achievements = [
@@ -37,6 +37,7 @@ export const achievements = [
   { title: "Top 8, IIT Bombay × Zscaler hackathon", detail: "ZeroScaler" },
   { title: "National finalist, Smart India Hackathon", detail: "Simulation and telemetry for a Coal India mine-subsidence problem" },
   { title: "1st place, first-year programming contest", detail: "IIIT Pune" },
+  { title: "Codeforces rating 1113", detail: "AdarshAg, 460+ problems solved" },
   { title: "Team lead, India Innovates Challenge", detail: "Real-time collaboration backend, 48-hour sprint" },
 ];
 
@@ -54,15 +55,15 @@ export const about: [string, string][] = [
   ["Studying", "B.Tech in Computer Science and Design Engineering, IIIT Pune, class of 2029. CGPA 9.38/10."],
   ["Looking for", "Backend and AI infrastructure internships."],
   ["Community", "Coding and Technical Club, IIIT Pune."],
-  ["Languages", "Rust, Python, Go, TypeScript, C++, SQL"],
-  ["Backend", "FastAPI, REST, gRPC, WebSockets, Node.js, MCP, JWT, rate limiting, circuit breakers"],
-  ["Data", "PostgreSQL, Redis, SQLite"],
-  ["Infrastructure", "Docker, Kubernetes, GitHub Actions, Linux, Vercel, Render"],
+  ["Languages", "Java, Go, Python, C++, TypeScript, SQL"],
+  ["Core stack", "PostgreSQL, Redis, Elasticsearch, NGINX, React, Kubernetes, Google Cloud"],
+  ["APIs and backend", "API gateways, REST APIs, gRPC, WebSockets, MCP, JWT, FastAPI, Node.js"],
+  ["Tools", "Docker, GitHub Actions, Linux"],
 ];
 
 // The /now page. Change `updated` whenever you edit it.
 export const now = {
-  updated: "23 December 2026",
+  updated: "30 December 2026",
   items: [
     {
       title: "Going deep on agentic AI",
@@ -71,7 +72,7 @@ export const now = {
     },
     {
       title: "Putting competitive programming first",
-      text: "Practising in C++ for Codeforces and ICPC-style contests. 470 problems solved on Codeforces so far, as AdarshAg.",
+      text: "Practising in C++ for Codeforces and ICPC-style contests. 460+ problems solved on Codeforces so far, as AdarshAg.",
       link: { label: "Codeforces profile", href: "https://codeforces.com/profile/AdarshAg" },
     },
     {
