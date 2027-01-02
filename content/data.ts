@@ -52,7 +52,7 @@ export const aboutIntro = [
 ];
 
 export const about: [string, string][] = [
-  ["Studying", "B.Tech in Computer Science and Design Engineering, IIIT Pune, class of 2029. CGPA 9.38/10."],
+  ["Studying", "B.Tech in Computer Science and Engineering, IIIT Pune, class of 2029. CGPA 9.38/10."],
   ["Looking for", "Backend and AI infrastructure internships."],
   ["Community", "Coding and Technical Club, IIIT Pune."],
   ["Languages", "Java, Go, Python, C++, TypeScript, SQL"],

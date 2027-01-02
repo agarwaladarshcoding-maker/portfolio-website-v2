@@ -14,7 +14,7 @@ export const homeDescription =
 export const faq: [string, string][] = [
   [
     "Who is Adarsh Agarwala?",
-    "I'm Adarsh Agarwala, a backend engineer and competitive programmer studying Computer Science and Design Engineering at IIIT Pune, India, class of 2029. I build AI-agent gateways and real-time systems, mostly in Java, Go and Python.",
+    "I'm Adarsh Agarwala, a backend engineer and competitive programmer studying Computer Science and Engineering at IIIT Pune, India, class of 2029. I build AI-agent gateways and real-time systems, mostly in Java, Go and Python.",
   ],
   [
     "What has Adarsh Agarwala built?",
